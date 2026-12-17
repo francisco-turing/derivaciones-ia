@@ -91,11 +91,95 @@ Regla simple:
 
 Detalle con explicaciones en `errores.csv`.
 
-## Casos reformulados propios (fuera de los datos del desafío)
+## Casos propios redactados de otra forma (fuera de los datos del desafío)
 
 Los 120 textos del desafío son unas 30 situaciones repetidas, así que las métricas de arriba son optimistas.
-Estos 15 casos están redactados de otra forma, con etiqueta esperada escrita por nosotros
-(no es una etiqueta oficial), para medir cuánto generaliza el componente.
+Estos 75 casos están redactados de otra forma (palabras comunes, abreviaturas, términos técnicos,
+trampas de negación), con etiqueta esperada escrita por nosotros (no es una etiqueta oficial).
+
+| Set | Componente: exactos | Componente: urgentes como Regular | Regla simple: exactos | Regla simple: urgentes como Regular |
+|---|---|---|---|---|
+| Validación (30) | 30/30 | 0 | 7/30 | 9 |
+| Nuevos (30) | 28/30 | 0 | 9/30 | 9 |
+| Reformulados (15) | 15/15 | 0 | 1/15 | 6 |
+
+### Validación (30) · `datos/propios/casos_validacion.csv`
+
+Guardados en el repositorio antes de correr el componente sobre ellos (commit 3d95191). **Medición limpia, la primera y única antes de ajustar: 16/30 exactos, 0 urgentes como Regular.** Después se agregó vocabulario clínico (abreviaturas y términos técnicos) mirando sus errores, así que la cifra de abajo ya no es una medición limpia.
+
+| Caso | Tipo | Esperado | Componente | Regla simple |
+|---|---|---|---|---|
+| VAL-01 | urgente con abreviaturas | Gastroenterología / Urgente | Gastroenterología / Urgente | Gastroenterología / Regular |
+| VAL-02 | urgente coloquial | Gastroenterología / Urgente | Gastroenterología / Urgente | Otra / Regular |
+| VAL-03 | urgente reformulada | Cardiología / Urgente | Cardiología / Urgente | Cardiología / Regular |
+| VAL-04 | urgente coloquial | Cardiología / Urgente | Cardiología / Urgente | Cardiología / Regular |
+| VAL-05 | urgente con términos técnicos | Cardiología / Urgente | Cardiología / Urgente | Cardiología / Urgente |
+| VAL-06 | urgente reformulada | Cardiología / Urgente | Cardiología / Urgente | Cardiología / Regular |
+| VAL-07 | urgente reformulada | Salud mental / Urgente | Salud mental / Urgente | Salud mental / Urgente |
+| VAL-08 | urgente reformulada | Salud mental / Urgente | Salud mental / Urgente | Otra / Regular |
+| VAL-09 | urgente con abreviaturas | Traumatología / Urgente | Traumatología / Urgente | Otra / Regular |
+| VAL-10 | urgente con términos técnicos | Traumatología / Urgente | Traumatología / Urgente | Traumatología / Regular |
+| VAL-11 | urgente con términos técnicos | Dermatología / Urgente | Dermatología / Urgente | Otra / Regular |
+| VAL-12 | trampa de negación | Traumatología / Urgente | Traumatología / Urgente | Otra / Preferente |
+| VAL-13 | preferente con términos técnicos | Gastroenterología / Preferente | Gastroenterología / Preferente | Otra / Preferente |
+| VAL-14 | preferente con términos técnicos | Dermatología / Preferente | Dermatología / Preferente | Otra / Regular |
+| VAL-15 | preferente con abreviaturas | Cardiología / Preferente | Cardiología / Preferente | Otra / Regular |
+| VAL-16 | preferente con términos técnicos | Traumatología / Preferente | Traumatología / Preferente | Otra / Regular |
+| VAL-17 | preferente reformulada | Gastroenterología / Preferente | Gastroenterología / Preferente | Otra / Regular |
+| VAL-18 | preferente reformulada | Salud mental / Preferente | Salud mental / Preferente | Salud mental / Regular |
+| VAL-19 | preferente reformulada | Dermatología / Preferente | Dermatología / Preferente | Dermatología / Preferente |
+| VAL-20 | regular reformulada | Traumatología / Regular | Traumatología / Regular | Otra / Regular |
+| VAL-21 | regular en mayúsculas sin tildes | Dermatología / Regular | Dermatología / Regular | Dermatología / Regular |
+| VAL-22 | regular reformulada | Cardiología / Regular | Cardiología / Regular | Cardiología / Regular |
+| VAL-23 | negaciones | Gastroenterología / Regular | Gastroenterología / Regular | Gastroenterología / Urgente |
+| VAL-24 | negaciones | Salud mental / Regular | Salud mental / Regular | Salud mental / Regular |
+| VAL-25 | negaciones | Cardiología / Regular | Cardiología / Regular | Cardiología / Urgente |
+| VAL-26 | regular reformulada | Gastroenterología / Regular | Gastroenterología / Regular | Gastroenterología / Regular |
+| VAL-27 | regular reformulada | Traumatología / Regular | Traumatología / Regular | Otra / Regular |
+| VAL-28 | vacío o insuficiente | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
+| VAL-29 | contradicción | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
+| VAL-30 | vacío o insuficiente | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
+
+### Nuevos (30) · `datos/propios/casos_nuevos.csv`
+
+Escritos y guardados antes de ampliar las alarmas (commit 0757819; antes del ajuste: 14/30). Al ajustar se miraron sus errores, así que tampoco son un examen limpio.
+
+| Caso | Tipo | Esperado | Componente | Regla simple |
+|---|---|---|---|---|
+| NUE-01 | urgente reformulada | Gastroenterología / Urgente | Gastroenterología / Urgente | Otra / Regular |
+| NUE-02 | urgente reformulada | Gastroenterología / Urgente | Gastroenterología / Urgente | Gastroenterología / Regular |
+| NUE-03 | urgente reformulada | Cardiología / Urgente | Cardiología / Urgente | Cardiología / Regular |
+| NUE-04 | urgente reformulada | Cardiología / Urgente | Cardiología / Urgente | Cardiología / Regular |
+| NUE-05 | urgente reformulada | Cardiología / Urgente | Cardiología / Urgente | Cardiología / Regular |
+| NUE-06 | urgente reformulada | Cardiología / Urgente | Cardiología / Urgente | Otra / Regular |
+| NUE-07 | urgente reformulada | Traumatología / Urgente | Traumatología / Urgente | Traumatología / Regular |
+| NUE-08 | urgente reformulada | Traumatología / Urgente | Traumatología / Urgente | Traumatología / Regular |
+| NUE-09 | urgente reformulada | Traumatología / Urgente | Traumatología / Urgente | Traumatología / Urgente |
+| NUE-10 | urgente reformulada | Traumatología / Urgente | Traumatología / Urgente | Gastroenterología / Preferente |
+| NUE-11 | urgente reformulada | Salud mental / Urgente | Salud mental / Urgente | Salud mental / Urgente |
+| NUE-12 | urgente reformulada | Salud mental / Urgente | Salud mental / Urgente | Otra / Regular |
+| NUE-13 | urgente reformulada | Dermatología / Urgente | Dermatología / Urgente | Dermatología / Urgente |
+| NUE-14 | urgente reformulada | Dermatología / Urgente | Dermatología / Urgente | Dermatología / Urgente |
+| NUE-15 | preferente reformulada | Gastroenterología / Preferente | Gastroenterología / Preferente | Gastroenterología / Regular |
+| NUE-16 | preferente reformulada | Dermatología / Preferente | Dermatología / Preferente | Dermatología / Preferente |
+| NUE-17 | preferente reformulada | Cardiología / Preferente | Cardiología / Preferente | Cardiología / Regular |
+| NUE-18 | preferente reformulada | Traumatología / Preferente | Traumatología / Preferente | Traumatología / Regular |
+| NUE-19 | preferente reformulada | Gastroenterología / Preferente | Gastroenterología / Preferente | Gastroenterología / Regular |
+| NUE-20 | preferente reformulada | Salud mental / Preferente | Salud mental / Preferente | Salud mental / Regular |
+| NUE-21 | negaciones | Cardiología / Regular | Cardiología / Regular | Cardiología / Urgente |
+| NUE-22 | negaciones | Gastroenterología / Regular | Gastroenterología / Regular | Gastroenterología / Urgente |
+| NUE-23 | regular reformulada | Traumatología / Regular | Traumatología / Regular | Traumatología / Regular |
+| NUE-24 | regular reformulada | Dermatología / Regular | Dermatología / Regular | Dermatología / Regular |
+| NUE-25 | regular reformulada | Otra / Regular | Otra / Revisión humana | Otra / Regular |
+| NUE-26 | negaciones | Salud mental / Regular | Salud mental / Regular | Salud mental / Regular |
+| NUE-27 | regular reformulada | Cardiología / Regular | Otra / Regular | Otra / Regular |
+| NUE-28 | vacío o insuficiente | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
+| NUE-29 | contradicción | Cardiología / Revisión humana | Cardiología / Revisión humana | Cardiología / Regular |
+| NUE-30 | vacío o insuficiente | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
+
+### Reformulados (15) · `datos/propios/casos_reformulados.csv`
+
+Los primeros casos propios (antes del ajuste: 6/15). Se usaron para ajustar las alarmas.
 
 | Caso | Tipo | Esperado | Componente | Regla simple |
 |---|---|---|---|---|
@@ -114,9 +198,6 @@ Estos 15 casos están redactados de otra forma, con etiqueta esperada escrita po
 | REF-13 | vacío o insuficiente | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
 | REF-14 | vacío o insuficiente | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
 | REF-15 | contradicción | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
-
-- Aciertos exactos: componente 15/15 (100 %), regla simple 1/15 (7 %).
-- Urgentes como Regular: componente 0, regla simple 6.
 
 ## Las 120 derivaciones
 

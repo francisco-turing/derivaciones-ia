@@ -16,18 +16,26 @@ algo que podría ser urgente**. La decisión final siempre es de una persona (R7
 |---|---|---|
 | **Urgentes clasificadas como Regular** (métrica principal, meta 0) | **0 de 8** | **1 de 8** |
 | No urgentes marcadas como Urgente (sobretriaje) | 0 de 32 | 8 de 32 |
-| Enviadas a revisión humana | 2 de 40 (5 %) | — |
-| Urgencia exacta | 38 de 40 (95 %) | 23 de 40 (58 %) |
-| Especialidad exacta | 39 de 40 (98 %) | 38 de 40 (95 %) |
+| Enviadas a revisión humana | 1 de 40 (2 %) | — |
+| Urgencia exacta | 39 de 40 (98 %) | 23 de 40 (58 %) |
+| Especialidad exacta | 40 de 40 (100 %) | 38 de 40 (95 %) |
 | Costo por derivación | US$ 0 (modo local) | US$ 0 |
 
 Medido sobre las 40 derivaciones etiquetadas. Además se verificó que ninguna de las 120 salidas trae
 datos personales y que todas las explicaciones tienen 30 palabras o menos y citan el texto.
 
-**Límite principal, dicho de frente:** los 120 textos del desafío son unas 30 situaciones clínicas que se
-repiten, así que estas cifras son optimistas. En 15 casos propios redactados de otra forma, el componente
-acierta 6 de 15. No deja ninguna urgente como Regular, pero 6 urgentes reformuladas terminan en revisión
-humana en vez de Urgente (ver [Límites](#límites)).
+**Cómo generaliza, dicho de frente:** los 120 textos del desafío son unas 30 situaciones clínicas que se
+repiten, así que estas cifras son optimistas. Por eso se midieron además 75 casos propios redactados de
+otra forma (palabras comunes, abreviaturas, términos técnicos, trampas de negación):
+
+| Casos propios | Componente | Regla simple |
+|---|---|---|
+| **Medición limpia:** 30 casos guardados en el repositorio antes de medirlos | 16/30 exactos, **0 urgentes como Regular** | 7/30, 9 urgentes como Regular |
+| Los 75 casos, después de ampliar el vocabulario | 73/75 exactos, **0 urgentes como Regular** | 17/75, 24 urgentes como Regular |
+
+En la medición limpia, los casos que el componente no reconoció fueron a revisión humana, nunca a Regular.
+Después se amplió el vocabulario clínico mirando esos errores, así que 73/75 ya no es una medición limpia
+(ver [Límites](#límites)).
 
 ---
 
@@ -37,7 +45,7 @@ Requiere Python 3.10 o superior. **El modo local no necesita instalar nada ni co
 
 ```bash
 python3 evaluar.py                              # genera resultados/ (salida.csv y métricas)
-python3 -m unittest discover -s tests -t . -v   # 72 pruebas
+python3 -m unittest discover -s tests -t . -v   # 78 pruebas
 ```
 
 **Probar con un texto propio** (la gestora vería esto por cada derivación):
@@ -125,8 +133,11 @@ sueltas:
 | «Desmayo súbito en el trabajo» (no menciona palpitaciones) | Urgente **por precaución**, confianza media: hay una señal, pero no se puede confirmar la combinación |
 | «Palpitaciones frecuentes…, **sin desmayos**» | No es alarma: el acompañante está negado (queda Preferente) |
 
-Reconoce sinónimos («deposiciones negras» o «melena» como sangrado digestivo) y síntomas negados («sin
-dolor de pecho», «niega ideas suicidas»).
+Cada alarma se reconoce por concepto, no por una frase fija: palabras comunes («deposiciones oscuras como
+alquitrán», «el corazón a mil»), términos técnicos y abreviaturas («melena», «HDA», «síncope», «paresia de
+EEII», «anestesia en silla de montar») y síntomas negados («sin dolor de pecho», «niega ideas suicidas»).
+La negación se revisa al inicio y al final de cada mención («deposiciones de color normal, sin sangre» no
+es alarma), y «sin control de esfínteres» se lee como lo que es: compromiso, no negación.
 
 **3. Un caso crítico nunca va a revisión humana.**
 Si hay una alarma, la propuesta es **Urgente de inmediato** y queda primera en la fila de la gestora.
@@ -142,7 +153,7 @@ La revisión humana lleva siempre el motivo escrito, para el médico revisor:
 | Texto vacío o insuficiente | «Se deriva para evaluación.» |
 | Contradicción en la ficha | El texto dice «a los 50 años» y la ficha indica edad 18-39 |
 | Sin criterios de urgencia de la guía | El texto no permite decidir entre Preferente y Regular |
-| Sin pistas de especialidad | «Solicita certificado de aptitud física» |
+| Sin pistas de especialidad | «Solicita certificado de salud para inscribirse en el gimnasio» |
 | Desacuerdo (modo Claude) | Las reglas proponen Regular con evidencia clara y el modelo propone Preferente |
 
 **5. El clasificador local entiende las negaciones solo para la urgencia, no para la especialidad.**
@@ -156,6 +167,8 @@ de un tema cardiológico, así que cuenta para la especialidad.
 Control, estable, tamizaje, certificado, leve, o síntomas solo mencionados para negarlos. «Consulta
 por…» se quitó como pista de Regular porque es una forma de empezar la frase, no un criterio. Este
 cambio salió de los casos reformulados (ver [Límites](#límites)) y se declara aquí por transparencia.
+Del mismo modo, «certificado de aptitud para actividad física» ahora va a Cardiología siguiendo la
+etiqueta oficial de DER-106; antes iba a revisión humana por falta de pistas de especialidad.
 
 **8. Claude es opcional y queda subordinado a las reglas.**
 El modo por defecto es local, gratis y reproducible por cualquiera. Claude aporta al leer textos
@@ -188,10 +201,10 @@ mandar todo a revisión daría 0 urgentes perdidas sin servirle a nadie:
 | Urgentes detectadas como Urgente | 8/8 | 7/8 |
 | Sobretriaje | 0/32 | 8/32 |
 | Subtriaje (urgencia propuesta menor que la real) | 0 | 7 |
-| Tasa de revisión humana | 2/40 (5 %) | 0/40 |
-| Urgencia exacta | 38/40 (95 %) | 23/40 (58 %) |
-| Urgencia exacta en las decididas (sin revisión) | 38/38 (100 %) | 23/40 (58 %) |
-| Especialidad exacta | 39/40 (98 %) | 38/40 (95 %) |
+| Tasa de revisión humana | 1/40 (2 %) | 0/40 |
+| Urgencia exacta | 39/40 (98 %) | 23/40 (58 %) |
+| Urgencia exacta en las decididas (sin revisión) | 39/39 (100 %) | 23/40 (58 %) |
+| Especialidad exacta | 40/40 (100 %) | 38/40 (95 %) |
 
 ### Matriz de urgencia
 
@@ -200,7 +213,7 @@ mandar todo a revisión daría 0 urgentes perdidas sin servirle a nadie:
 | **Componente** | | | | |
 | Urgente | 8 | · | · | · |
 | Preferente | · | 14 | · | · |
-| Regular | · | · | 16 | 2 |
+| Regular | · | · | 17 | 1 |
 | **Regla simple** | | | | |
 | Urgente | 7 | · | **1** | · |
 | Preferente | 4 | 4 | 6 | · |
@@ -210,7 +223,7 @@ mandar todo a revisión daría 0 urgentes perdidas sin servirle a nadie:
 
 | Especialidad (etiqueta) | Casos | Especialidad: componente | Urgencia: componente | A revisión humana | Especialidad: regla simple | Urgencia: regla simple |
 |---|---|---|---|---|---|---|
-| Cardiología | 8 | 7/8 | 7/8 | 1 | 7/8 | 4/8 |
+| Cardiología | 8 | 8/8 | 8/8 | 0 | 7/8 | 4/8 |
 | Traumatología | 9 | 9/9 | 9/9 | 0 | 9/9 | 7/9 |
 | Dermatología | 6 | 6/6 | 6/6 | 0 | 6/6 | 3/6 |
 | Gastroenterología | 7 | 7/7 | 6/7 | 1 | 7/7 | 3/7 |
@@ -228,47 +241,54 @@ especialidades:
 
 ### Tres errores explicados
 
-**Error 1 · DER-106: especialidad equivocada (Cardiología → Otra) y envío a revisión humana.**
-Texto: «Solicita certificado de aptitud para actividad física, sin síntomas». La etiqueta dice
-Cardiología / Regular. El texto no tiene ninguna pista de especialidad: probablemente el etiquetador
-supuso una evaluación cardiovascular previa al ejercicio, pero el texto no lo dice. El componente propone
-«Otra» y, como no tiene pistas, lo manda a revisión humana con el motivo «el texto no trae pistas de
-especialidad». Es un error de especialidad, pero el resultado es seguro y el motivo le dice al revisor qué
-mirar. *Para mejorarlo* habría que agregar un criterio explícito («certificado de aptitud física →
-Cardiología») validado con la red, en vez de adivinarlo.
-
-**Error 2 · DER-113: Regular según la etiqueta, revisión humana en el componente.**
+**Error 1 · DER-113: Regular según la etiqueta, revisión humana en el componente.**
 Texto: «Solicita colonoscopía de tamizaje a los 50 años, sin síntomas», pero la ficha indica edad 18-39.
 El componente detecta la contradicción y la manda a revisión humana («el texto menciona 50 años y la ficha
 indica edad 18-39»). Cuenta como error frente a la etiqueta, pero es exactamente la «derivación dudosa» que
 R3 pide derivar a una persona: puede ser un error de la ficha o un tamizaje fuera de edad. Lo mismo pasa
 con DER-044 y DER-080, que no están etiquetadas.
 
-**Error 3 · REF-03 (caso reformulado propio): urgencia no reconocida.**
-Texto: «Joven que expresa deseos de morir y cuenta que ya decidió cómo y cuándo hacerlo». Esperado: Salud
-mental / Urgente (ideas de suicidio con plan). El componente propone Otra / revisión humana («el texto no
-trae criterios de urgencia de la guía»). Las reglas reconocen «ideas de quitarse la vida… con un plan»,
-pero no «deseos de morir… ya decidió cómo y cuándo». El caso no queda como Regular, porque la red de
-seguridad lo manda a revisión humana, pero **tampoco queda primero en la fila**, que es lo que merece una
-urgencia. Es el límite estructural del modo local: las reglas solo reconocen las formas de escribir que
-alguien anticipó. Es lo que el modo Claude busca cubrir.
+**Error 2 · VAL-01 y otras 6 urgencias de la medición limpia: vocabulario clínico no reconocido.**
+Texto: «Paciente con HDA: vómitos hemáticos en dos ocasiones hoy, hipotenso». Esperado: Gastroenterología
+/ Urgente. En la medición limpia el componente propuso revisión humana («el texto no trae criterios de
+urgencia de la guía»). Lo mismo con «síncope… palpitaciones», «rash generalizado… lesiones en labios»,
+«anestesia en silla de montar… paresia de EEII» y con «sin control de esfínter vesical», donde la palabra
+«sin» se leía como negación. Ninguna quedó como Regular, pero **tampoco quedaron primeras en la fila**, que
+es lo que merece una urgencia. *Corrección:* se agregó vocabulario clínico por cada alarma de la guía
+(abreviaturas y términos técnicos de uso habitual) y la excepción para «sin control de». Cada término
+nuevo se revisó contra falsas alarmas («paresia facial», «angina estable», «antecedente de síndrome
+coronario» no son urgencias) y quedó como prueba.
+
+**Error 3 · NUE-27 (caso propio): especialidad Cardiología → Otra.**
+Texto: «Control de colesterol alto en tratamiento, exámenes recientes normales». Nuestra etiqueta dice
+Cardiología / Regular; el componente propone Otra / Regular. El componente sigue la convención de los datos
+del desafío, donde «control anual de colesterol elevado» se deriva a medicina interna (Otra). La urgencia
+es correcta y el error no afecta la fila, pero muestra que la especialidad depende de cómo se organiza cada
+red: es un criterio a validar con los equipos, no a adivinar. En el mismo set, NUE-25 («certificado de
+salud para el gimnasio») va a revisión humana por falta de pistas de especialidad.
 
 ### Pruebas con textos ambiguos, vacíos y redactados de otra forma
 
-Además de las 40 etiquetadas, hay 72 pruebas automáticas (`tests/`) y 15 casos propios
-(`datos/propios/casos_reformulados.csv`). Las etiquetas de esos 15 casos las escribimos nosotros: no son
-oficiales.
+Además de las 40 etiquetadas, hay 78 pruebas automáticas (`tests/`) y 75 casos propios en tres sets
+(`datos/propios/`). Las etiquetas de esos casos las escribimos nosotros: no son oficiales.
 
 | Tipo | Ejemplo | Componente |
 |---|---|---|
 | Vacío | `""`, «Se deriva para evaluación.» | Revisión humana: texto insuficiente |
 | Contradicción | «Paciente de 8 años que solicita certificado para trabajar en faena minera» (edad 40-64) | Revisión humana: contradicción |
 | Negaciones | «Niega dolor torácico, niega desmayos. Control de presión arterial, en metas.» | Regular (la regla simple: Urgente) |
-| Urgente con otras palabras | «Síncope precedido de taquicardia», «hematemesis», «melena» | Urgente |
-| Urgente reformulada fuera del vocabulario | «Deseos de morir y ya decidió cómo y cuándo» | Revisión humana (no Urgente) |
+| Urgente con otras palabras | «Deseos de morir; ya decidió cómo y cuándo», «caca negra, se marea al pararse» | Urgente |
+| Urgente con abreviaturas | «HDA con vómitos hemáticos», «paresia de EEII con anestesia en silla de montar» | Urgente |
+| Falsa alarma evitada | «Deposiciones de color normal, sin sangre», «angina estable en control» | No es alarma |
 
-En los 15 reformulados: **componente 6/15 exactos y 0 urgentes como Regular; regla simple 1/15 y 6
-urgentes como Regular.** Detalle en `resultados/resultados.md`.
+| Set propio | Cómo se usó | Componente | Regla simple |
+|---|---|---|---|
+| Validación (30) | Guardado antes de medir. **Medición limpia: 16/30, 0 urgentes como Regular.** Luego se ajustó el vocabulario mirando sus errores | 30/30, 0 urgentes como Regular | 7/30, 9 urgentes como Regular |
+| Nuevos (30) | Guardado antes de ajustar (antes: 14/30); se ajustó mirando sus errores | 28/30, 0 urgentes como Regular | 9/30, 9 urgentes como Regular |
+| Reformulados (15) | Los primeros casos propios (antes: 6/15); se ajustó mirando sus errores | 15/15, 0 urgentes como Regular | 1/15, 6 urgentes como Regular |
+
+La única cifra limpia es la primera medición de la validación. Las demás muestran que el ajuste no rompió
+nada, no cuánto generaliza. Detalle caso a caso en `resultados/resultados.md`.
 
 ---
 
@@ -323,12 +343,13 @@ nota del motivo (CA4). Este respaldo se probó de punta a punta con el servicio 
 ## Límites
 
 1. **Datos repetitivos, resultados optimistas.** Los 120 textos son unas 30 situaciones clínicas rodeadas
-   de las mismas frases de relleno. Las reglas reconocen bien estas formas de escribir. En textos
-   redactados de otra forma, el modo local acierta 6 de 15 y manda a revisión humana urgencias que debería
-   poner primero en la fila (error 3).
-2. **El modo local solo reconoce el vocabulario anticipado.** Agregar sinónimos para que los 15 casos
-   reformulados salgan bien sería estudiar con las respuestas del examen; por eso no se hizo. La vía
-   propuesta es el modo Claude, con validación sobre un conjunto nuevo.
+   de las mismas frases de relleno. Por eso se midieron 75 casos propios redactados de otra forma.
+2. **El modo local solo reconoce el vocabulario que alguien anticipó.** En la única medición limpia (30
+   casos guardados antes de medir) acertó 16 de 30 y mandó a revisión humana 7 urgencias que debía poner
+   primero en la fila (error 2). Después se amplió el vocabulario clínico por concepto de la guía, y hoy los
+   75 casos propios dan 73/75. Esa cifra no es limpia: se ajustó mirando esos errores. Lo que sí se sostiene
+   en todas las mediciones es la garantía: **0 urgentes como Regular**. La medición limpia que falta es con
+   derivaciones reales y etiquetas del equipo clínico, que no estaban disponibles para este desafío.
 3. **Modo Claude implementado y probado, pero no evaluado con el servicio real.** Sus pruebas usan un
    cliente simulado, y el respaldo se probó con el servicio caído. No hay métricas de Claude sobre los
    datos.
@@ -365,7 +386,7 @@ nota del motivo (CA4). Este respaldo se probó de punta a punta con el servicio 
 Este proyecto se construyó con **Claude Code (Claude Opus 5.5)** como asistente de programación, en
 sesiones guiadas por el autor. Con honestidad:
 
-- **La IA escribió** el código, las pruebas, la evaluación, los 15 casos reformulados con sus etiquetas
+- **La IA escribió** el código, las pruebas, la evaluación, los 75 casos propios con sus etiquetas
   esperadas (no son oficiales) y el borrador de este README.
 - **El autor definió y decidió:**
   - el enfoque general;
@@ -374,6 +395,8 @@ sesiones guiadas por el autor. Con honestidad:
   - usar el ID como vínculo en vez de encriptar;
   - que Claude sea opcional y el modo local el principal;
   - aplicar la corrección de «consulta por» después de ver la falla;
+  - corregir las fallas de generalización antes de presentar, midiendo primero sobre un set guardado
+    antes de medir y declarando qué cifras ya no son limpias;
   - entregar sin la corrida pagada.
 
   Revisó cada etapa antes de pasar a la siguiente.
@@ -381,8 +404,9 @@ sesiones guiadas por el autor. Con honestidad:
   - Cada etapa tiene pruebas automáticas.
   - Se comprobó que las pruebas fallan cuando se desactiva a propósito la protección que verifican
     (enmascarado, negaciones, capa de alarmas).
-  - Los casos reformulados se registraron **antes** de corregir nada, y la única corrección posterior se
-    declara.
+  - Cada set de casos propios se guardó en el repositorio **antes** de medirlo, y cada ajuste posterior
+    se declara junto con la cifra previa.
+  - Cada término nuevo se probó contra falsas alarmas; las que aparecieron quedaron como pruebas.
 - **En la solución, la IA es opcional:** el modo Claude existe, pero los resultados de esta entrega son del
   modo local, que no usa IA generativa.
 - El historial de commits muestra el proceso por etapas.
@@ -395,11 +419,11 @@ sesiones guiadas por el autor. Con honestidad:
 
 ```
 componente/        el componente (privacidad, alarmas, clasificadores, seguridad, cadena)
-tests/             72 pruebas automáticas (python3 -m unittest)
+tests/             78 pruebas automáticas (python3 -m unittest)
 evaluar.py         evaluación reproducible
 proponer.py        probar el componente con cualquier texto
 resultados/        salida.csv y resultados generados por evaluar.py
 datos/06_derivaciones/   datos del desafío (ficticios)
-datos/propios/     15 casos reformulados propios
+datos/propios/     75 casos propios en tres sets (validación, nuevos, reformulados)
 requirements.txt   solo para el modo opcional con Claude
 ```

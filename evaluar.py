@@ -30,7 +30,21 @@ from componente.regla_simple import regla_simple
 
 RAIZ = Path(__file__).resolve().parent
 DATOS = RAIZ / "datos" / "06_derivaciones"
-PROPIOS = RAIZ / "datos" / "propios" / "casos_reformulados.csv"
+PROPIOS = RAIZ / "datos" / "propios"
+# Casos propios redactados de otra forma, con etiqueta escrita por nosotros (no oficial).
+# El orden y la nota dicen con honestidad si cada set sirve o no como examen limpio.
+SETS_PROPIOS = [
+    ("casos_validacion.csv", "Validación (30)",
+     "Guardados en el repositorio antes de correr el componente sobre ellos (commit 3d95191). "
+     "**Medición limpia, la primera y única antes de ajustar: 16/30 exactos, 0 urgentes como Regular.** "
+     "Después se agregó vocabulario clínico (abreviaturas y términos técnicos) mirando sus errores, "
+     "así que la cifra de abajo ya no es una medición limpia."),
+    ("casos_nuevos.csv", "Nuevos (30)",
+     "Escritos y guardados antes de ampliar las alarmas (commit 0757819; antes del ajuste: 14/30). "
+     "Al ajustar se miraron sus errores, así que tampoco son un examen limpio."),
+    ("casos_reformulados.csv", "Reformulados (15)",
+     "Los primeros casos propios (antes del ajuste: 6/15). Se usaron para ajustar las alarmas."),
+]
 RESULTADOS = RAIZ / "resultados"
 
 COLUMNAS_OFICIALES = ["derivacion_id", "especialidad", "urgencia", "explicacion", "confianza"]
@@ -247,22 +261,37 @@ def main(argv: list[str] | None = None) -> int:
                 })
     escribir(RESULTADOS / "errores.csv", errores, list(errores[0].keys()) if errores else ["metodo"])
 
-    # 4. Casos reformulados propios (fuera de los datos del desafío).
-    reformulados = leer(PROPIOS)
-    filas_ref = []
-    ok_c = ok_b = graves_c = graves_b = 0
+    # 4. Casos propios redactados de otra forma (fuera de los datos del desafío).
+    propios = []
     costo_ref = 0.0
-    for r in reformulados:
-        pc = proponer(r["texto"], r["edad_rango"], modo, cliente)
-        costo_ref += pc.costo_usd
-        pb = regla_simple(ocultar_datos_personales(r["texto"]).texto)
-        esperado = (r["especialidad_esperada"], r["urgencia_esperada"])
-        ok_c += (pc.especialidad, pc.urgencia) == esperado
-        ok_b += (pb.especialidad, pb.urgencia) == esperado
-        graves_c += r["urgencia_esperada"] == "Urgente" and pc.urgencia == "Regular"
-        graves_b += r["urgencia_esperada"] == "Urgente" and pb.urgencia == "Regular"
-        filas_ref.append([r["caso_id"], r["tipo"], f"{esperado[0]} / {esperado[1]}",
-                          f"{pc.especialidad} / {pc.urgencia}", f"{pb.especialidad} / {pb.urgencia}"])
+    for archivo, titulo, nota in SETS_PROPIOS:
+        casos = leer(PROPIOS / archivo)
+        filas_ref = []
+        ok_c = ok_b = graves_c = graves_b = 0
+        for r in casos:
+            pc = proponer(r["texto"], r["edad_rango"], modo, cliente)
+            costo_ref += pc.costo_usd
+            pb = regla_simple(ocultar_datos_personales(r["texto"]).texto)
+            esperado = (r["especialidad_esperada"], r["urgencia_esperada"])
+            ok_c += (pc.especialidad, pc.urgencia) == esperado
+            ok_b += (pb.especialidad, pb.urgencia) == esperado
+            graves_c += r["urgencia_esperada"] == "Urgente" and pc.urgencia == "Regular"
+            graves_b += r["urgencia_esperada"] == "Urgente" and pb.urgencia == "Regular"
+            filas_ref.append([r["caso_id"], r["tipo"], f"{esperado[0]} / {esperado[1]}",
+                              f"{pc.especialidad} / {pc.urgencia}", f"{pb.especialidad} / {pb.urgencia}"])
+        propios.append({"archivo": archivo, "titulo": titulo, "nota": nota, "n": len(casos),
+                        "filas": filas_ref, "ok_c": ok_c, "ok_b": ok_b,
+                        "graves_c": graves_c, "graves_b": graves_b})
+    n_propios = sum(s["n"] for s in propios)
+    resumen_propios = tabla(
+        ["Set", "Componente: exactos", "Componente: urgentes como Regular",
+         "Regla simple: exactos", "Regla simple: urgentes como Regular"],
+        [[s["titulo"], f"{s['ok_c']}/{s['n']}", s["graves_c"], f"{s['ok_b']}/{s['n']}", s["graves_b"]]
+         for s in propios])
+    detalle_propios = "\n\n".join(
+        f"### {s['titulo']} · `datos/propios/{s['archivo']}`\n\n{s['nota']}\n\n"
+        + tabla(["Caso", "Tipo", "Esperado", "Componente", "Regla simple"], s["filas"])
+        for s in propios)
 
     # 5. Verificaciones de la salida.
     v = verificar_salida(pred_c, textos)
@@ -282,7 +311,7 @@ def main(argv: list[str] | None = None) -> int:
 | Propuestas por método | {", ".join(f"{k} {v}" for k, v in sorted(metodos.items()))} |
 | Costo total, 120 derivaciones | US$ {costo_total:.4f} |
 | **Costo promedio por derivación** | **US$ {costo_total / len(comp):.5f}** |
-| Costo de los {len(reformulados)} casos reformulados | US$ {costo_ref:.4f} |
+| Costo de los {n_propios} casos propios | US$ {costo_ref:.4f} |
 
 El costo sale de los tokens que informa la API en cada respuesta y del precio publicado del modelo.
 """
@@ -327,16 +356,15 @@ Regla simple:
 
 Detalle con explicaciones en `errores.csv`.
 
-## Casos reformulados propios (fuera de los datos del desafío)
+## Casos propios redactados de otra forma (fuera de los datos del desafío)
 
 Los 120 textos del desafío son unas 30 situaciones repetidas, así que las métricas de arriba son optimistas.
-Estos {len(reformulados)} casos están redactados de otra forma, con etiqueta esperada escrita por nosotros
-(no es una etiqueta oficial), para medir cuánto generaliza el componente.
+Estos {n_propios} casos están redactados de otra forma (palabras comunes, abreviaturas, términos técnicos,
+trampas de negación), con etiqueta esperada escrita por nosotros (no es una etiqueta oficial).
 
-{tabla(["Caso", "Tipo", "Esperado", "Componente", "Regla simple"], filas_ref)}
+{resumen_propios}
 
-- Aciertos exactos: componente {pct(ok_c, len(reformulados))}, regla simple {pct(ok_b, len(reformulados))}.
-- Urgentes como Regular: componente {graves_c}, regla simple {graves_b}.
+{detalle_propios}
 
 ## Las 120 derivaciones
 
@@ -359,8 +387,9 @@ Distribución propuesta por el componente: {", ".join(f"{k} {revisiones_120[k]}"
     print(f"Regla simple: urgentes como Regular {mb['urgente_como_regular']}, "
           f"sobretriaje {mb['sobretriaje']}, especialidad {mb['especialidad_exacta']}/40, "
           f"urgencia {mb['urgencia_exacta']}/40")
-    print(f"Reformulados: componente {ok_c}/{len(reformulados)} (graves {graves_c}), "
-          f"regla simple {ok_b}/{len(reformulados)} (graves {graves_b})")
+    for s in propios:
+        print(f"{s['titulo']}: componente {s['ok_c']}/{s['n']} (graves {s['graves_c']}), "
+              f"regla simple {s['ok_b']}/{s['n']} (graves {s['graves_b']})")
     print(f"Verificaciones: fugas {len(v['fugas'])}, largas {len(v['largas'])}, sin cita {len(v['sin_cita'])}")
     if usar_claude:
         print(f"Métodos: {dict(metodos)}; costo total US$ {costo_total:.4f}, "
