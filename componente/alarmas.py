@@ -23,15 +23,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-# ---------------------------------------------------------------------------
-# Normalización: minúsculas y sin tildes, conservando el largo del texto para
-# que las posiciones encontradas sirvan para citar el texto original.
-# ---------------------------------------------------------------------------
-_SIN_TILDES = str.maketrans("áéíóúüñÁÉÍÓÚÜÑ", "aeiouunAEIOUUN")
-
-
-def _normalizar(texto: str) -> str:
-    return texto.translate(_SIN_TILDES).lower()
+from componente.propuesta import normalizar as _normalizar
 
 
 # ---------------------------------------------------------------------------
