@@ -60,7 +60,7 @@ python3 proponer.py                     # modo interactivo
 | Archivo | Contenido |
 |---|---|
 | `salida.csv` | Las 120 derivaciones en el formato de `formato_salida.md` |
-| `salida_extendida.csv` | Lo mismo, más el método usado, el motivo de la revisión humana, el costo y las notas |
+| `salida_extendida.csv` | Lo mismo, más el método que decidió (`alarma`, `clasificador_local`, `claude` o `respaldo_regla_simple`), el motivo de la revisión humana, el costo y las notas |
 | `salida_regla_simple.csv` | La regla simple en el mismo formato, para comparar |
 | `errores.csv` | Cada diferencia con la etiqueta, del componente y de la regla simple |
 | `resultados.md` | Todas las métricas, la matriz de urgencia, el análisis por tipo y las verificaciones |

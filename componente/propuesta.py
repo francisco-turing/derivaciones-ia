@@ -27,6 +27,7 @@ METODO_REGLA_SIMPLE = "regla_simple"
 METODO_LOCAL = "clasificador_local"
 METODO_CLAUDE = "claude"
 METODO_RESPALDO = "respaldo_regla_simple"  # Claude no respondió (R6, CA4)
+METODO_ALARMA = "alarma"  # decidió la capa de alarmas (reglas de la guía), no el clasificador
 
 
 @dataclass

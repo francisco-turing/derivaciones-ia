@@ -18,7 +18,7 @@ from componente.claude import (
     construir_solicitud,
     costo,
 )
-from componente.propuesta import METODO_CLAUDE, METODO_RESPALDO, REVISION_HUMANA
+from componente.propuesta import METODO_ALARMA, METODO_CLAUDE, METODO_RESPALDO, REVISION_HUMANA
 
 from tests.test_privacidad import DATOS_PERSONALES_ESPERADOS
 
@@ -101,7 +101,8 @@ class CA4Respaldo(unittest.TestCase):
                      ClienteSimulado(error=TimeoutError()))
         # La regla simple sola lo dejaría Regular; la capa de alarmas lo marca Urgente.
         self.assertEqual(p.urgencia, "Urgente")
-        self.assertEqual(p.metodo, METODO_RESPALDO)
+        self.assertEqual(p.metodo, METODO_ALARMA)
+        self.assertIn("respaldo", p.nota)  # sigue marcado: Claude no respondió
 
     def test_en_respaldo_nada_queda_regular_por_defecto(self):
         p = proponer("Molestias varias desde hace un tiempo.", None, MODO_CLAUDE,

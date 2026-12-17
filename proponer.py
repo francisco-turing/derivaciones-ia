@@ -19,7 +19,7 @@ from pathlib import Path
 
 from componente.cadena import MODO_CLAUDE, MODO_LOCAL, proponer
 from componente.privacidad import ocultar_datos_personales
-from componente.propuesta import REVISION_HUMANA
+from componente.propuesta import METODO_ALARMA, REVISION_HUMANA
 
 DATOS = Path(__file__).resolve().parent / "datos" / "06_derivaciones"
 ICONO = {"Urgente": "🔴", "Preferente": "🟠", "Regular": "🟢", REVISION_HUMANA: "🟣"}
@@ -35,7 +35,8 @@ def mostrar(texto: str, edad: str | None, modo: str) -> None:
     print(f"     Confianza:    {p.confianza:.2f}")
     if p.motivo_revision and p.urgencia == REVISION_HUMANA:
         print(f"     Motivo de revisión: {p.motivo_revision}")
-    print(f"     Método:       {p.metodo}" + (f"  ({p.nota})" if p.nota else ""))
+    metodo = "alarma (reglas de la guía)" if p.metodo == METODO_ALARMA else p.metodo
+    print(f"     Método:       {metodo}" + (f"  ({p.nota})" if p.nota else ""))
     if p.costo_usd:
         print(f"     Costo:        US$ {p.costo_usd:.5f}")
     if protegido.ocultados:

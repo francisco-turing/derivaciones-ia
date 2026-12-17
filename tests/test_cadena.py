@@ -122,6 +122,10 @@ class AlarmaMandaSobreTodo(unittest.TestCase):
         p = proponer("Control de hipertensión estable. Hoy vómitos con sangre.")
         self.assertEqual((p.urgencia, p.especialidad), ("Urgente", "Gastroenterología"))
 
+    def test_el_metodo_indica_que_decidio_la_alarma(self):
+        self.assertEqual(proponer("Fractura expuesta de tibia.").metodo, "alarma")
+        self.assertEqual(proponer("Lunar que cambió de color.").metodo, "clasificador_local")
+
     def test_urgente_por_precaucion_lo_dice(self):
         p = proponer("Desmayo súbito en el trabajo esta mañana.")
         self.assertEqual(p.urgencia, "Urgente")

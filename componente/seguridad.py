@@ -26,6 +26,7 @@ import re
 from componente.alarmas import ResultadoAlarmas
 from componente.propuesta import (
     MAX_PALABRAS_EXPLICACION,
+    METODO_ALARMA,
     REVISION_HUMANA,
     Propuesta,
     contar_palabras,
@@ -79,7 +80,9 @@ def aplicar_red_de_seguridad(
             urgencia="Urgente",
             explicacion=_explicar(prefijo, s.cita),
             confianza=CONFIANZA_ALARMA[s.confianza],
-            metodo=propuesta.metodo,
+            # Quien decide es la capa de alarmas. Si además Claude no respondió,
+            # la cadena conserva la nota «respaldo: …» (CA4).
+            metodo=METODO_ALARMA,
         )
 
     # 2. Nunca bajar una urgencia ya propuesta.
