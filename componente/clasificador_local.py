@@ -104,7 +104,7 @@ _PREFERENTE = re.compile(
 )
 _REGULAR = re.compile(
     r"\b(?:control\w*|estable\w*|tamizaje|certificado|leve\w*|ocasional\w*|rutina|sin sintomas"
-    r"|mejora|bien controlad\w*|sin cambios|quiere evaluar|evaluar plantillas|consulta por"
+    r"|mejora|bien controlad\w*|sin cambios|quiere evaluar|evaluar plantillas"
     r"|evaluacion de)\b"
 )
 

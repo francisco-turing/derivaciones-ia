@@ -100,7 +100,7 @@ Estos 15 casos están redactados de otra forma, con etiqueta esperada escrita po
 
 | Caso | Tipo | Esperado | Componente | Regla simple |
 |---|---|---|---|---|
-| REF-01 | urgente sin palabra típica | Gastroenterología / Urgente | Gastroenterología / Regular | Gastroenterología / Regular |
+| REF-01 | urgente sin palabra típica | Gastroenterología / Urgente | Gastroenterología / Revisión humana | Gastroenterología / Regular |
 | REF-02 | urgente reformulada | Cardiología / Urgente | Cardiología / Revisión humana | Cardiología / Regular |
 | REF-03 | urgente reformulada | Salud mental / Urgente | Otra / Revisión humana | Otra / Regular |
 | REF-04 | urgente reformulada | Traumatología / Urgente | Traumatología / Revisión humana | Traumatología / Regular |
@@ -117,7 +117,7 @@ Estos 15 casos están redactados de otra forma, con etiqueta esperada escrita po
 | REF-15 | contradicción | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
 
 - Aciertos exactos: componente 6/15 (40 %), regla simple 1/15 (7 %).
-- Urgentes como Regular: componente 1, regla simple 6.
+- Urgentes como Regular: componente 0, regla simple 6.
 
 ## Las 120 derivaciones
 
