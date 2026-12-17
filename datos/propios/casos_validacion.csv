@@ -1,0 +1,31 @@
+caso_id,texto,edad_rango,especialidad_esperada,urgencia_esperada,tipo
+VAL-01,"Paciente con HDA: vómitos hemáticos en dos ocasiones hoy, hipotenso.",65+,Gastroenterología,Urgente,urgente con abreviaturas
+VAL-02,"Refiere caca negra desde anteayer, se marea al pararse.",40-64,Gastroenterología,Urgente,urgente coloquial
+VAL-03,"Síncope en domicilio; la familia cuenta que antes se quejó de palpitaciones.",65+,Cardiología,Urgente,urgente reformulada
+VAL-04,"Se desplomó en el baño; dice que sentía el corazón a mil.",40-64,Cardiología,Urgente,urgente coloquial
+VAL-05,"Dolor torácico tipo opresivo de una hora, irradiado a mandíbula, diaforético.",40-64,Cardiología,Urgente,urgente con términos técnicos
+VAL-06,"Molestia en el pecho como un apretón mientras caminaba, con náuseas; cedió parcialmente.",65+,Cardiología,Urgente,urgente reformulada
+VAL-07,"Pensamientos de suicidio frecuentes; tiene guardados medicamentos para tomárselos todos.",18-39,Salud mental,Urgente,urgente reformulada
+VAL-08,"La madre refiere que el joven habló de matarse y buscó en internet cómo hacerlo.",0-17,Salud mental,Urgente,urgente reformulada
+VAL-09,"Lumbalgia aguda con anestesia en silla de montar e incontinencia fecal; paresia de EEII.",40-64,Traumatología,Urgente,urgente con abreviaturas
+VAL-10,"Accidente en moto, fractura de fémur con exposición ósea.",18-39,Traumatología,Urgente,urgente con términos técnicos
+VAL-11,"Rash generalizado tras iniciar antibiótico, fiebre de 39 y lesiones en labios y conjuntivas.",18-39,Dermatología,Urgente,urgente con términos técnicos
+VAL-12,"Debilidad progresiva de ambas piernas en dos días, sin control de esfínter vesical.",40-64,Traumatología,Urgente,trampa de negación
+VAL-13,"Disfagia progresiva a sólidos de dos meses.",65+,Gastroenterología,Preferente,preferente con términos técnicos
+VAL-14,"Nevo atípico que aumentó de tamaño y presenta bordes irregulares.",40-64,Dermatología,Preferente,preferente con términos técnicos
+VAL-15,"HTA no controlada pese a triple terapia, PA 170/100.",65+,Cardiología,Preferente,preferente con abreviaturas
+VAL-16,"Omalgia derecha de cinco meses sin respuesta a AINEs ni kinesiología.",40-64,Traumatología,Preferente,preferente con términos técnicos
+VAL-17,"Pérdida de peso involuntaria de 7 kg en dos meses, con dolor epigástrico.",65+,Gastroenterología,Preferente,preferente reformulada
+VAL-18,"Crisis de pánico varias veces por semana, ya no sale sola de casa.",18-39,Salud mental,Preferente,preferente reformulada
+VAL-19,"Placas de psoriasis que no mejoran con corticoides tópicos y siguen extendiéndose.",40-64,Dermatología,Preferente,preferente reformulada
+VAL-20,"Control de lumbago crónico, estable, sin déficit neurológico.",40-64,Traumatología,Regular,regular reformulada
+VAL-21,"DERMATITIS SEBORREICA LEVE, SOLICITA EVALUACION.",18-39,Dermatología,Regular,regular en mayúsculas sin tildes
+VAL-22,"Soplo inocente conocido, asintomático, viene a control.",0-17,Cardiología,Regular,regular reformulada
+VAL-23,"Reflujo ocasional que mejora con omeprazol; sin baja de peso ni sangrado.",40-64,Gastroenterología,Regular,negaciones
+VAL-24,"Ansiedad leve por exámenes, sin ideas de muerte.",18-39,Salud mental,Regular,negaciones
+VAL-25,"Niega dolor torácico, niega síncope; control de HTA bien controlada.",65+,Cardiología,Regular,negaciones
+VAL-26,"Tamizaje de cáncer de colon por antecedente familiar, sin síntomas.",40-64,Gastroenterología,Regular,regular reformulada
+VAL-27,"Pie plano en niño, sin dolor; solicitan evaluación de plantillas.",0-17,Traumatología,Regular,regular reformulada
+VAL-28,"Ver interconsulta adjunta.",40-64,Otra,Revisión humana,vacío o insuficiente
+VAL-29,"Paciente de 15 años en control de próstata.",65+,Otra,Revisión humana,contradicción
+VAL-30,"Derivo.",18-39,Otra,Revisión humana,vacío o insuficiente
