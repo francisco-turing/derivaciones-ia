@@ -37,7 +37,22 @@ Requiere Python 3.10 o superior. **El modo local no necesita instalar nada ni co
 
 ```bash
 python3 evaluar.py                              # genera resultados/ (salida.csv y métricas)
-python3 -m unittest discover -s tests -t . -v   # 67 pruebas
+python3 -m unittest discover -s tests -t . -v   # 70 pruebas
+```
+
+**Probar con un texto propio** (la gestora vería esto por cada derivación):
+
+```bash
+python3 proponer.py "Dolor torácico opresivo hace una hora con sudoración." --edad 40-64
+python3 proponer.py --id DER-027        # una derivación del desafío
+python3 proponer.py                     # modo interactivo
+```
+
+```
+  🔴 Urgencia:     Urgente
+     Especialidad: Cardiología
+     Explicación:  Urgente: dolor de pecho opresivo con síntomas. «Dolor torácico opresivo hace una hora con sudoración».
+     Confianza:    0.95
 ```
 
 `evaluar.py` genera, en `resultados/`:
@@ -86,6 +101,7 @@ propuesta  ->  la decide una persona
 | `componente/seguridad.py` | Paso 4 |
 | `componente/cadena.py` | Une los cuatro pasos: `proponer(texto, edad_rango)` |
 | `evaluar.py` | Evaluación reproducible |
+| `proponer.py` | Línea de comandos para probar una derivación |
 
 ---
 
@@ -239,7 +255,7 @@ alguien anticipó. Es lo que el modo Claude busca cubrir.
 
 ### Pruebas con textos ambiguos, vacíos y redactados de otra forma
 
-Además de las 40 etiquetadas, hay 67 pruebas automáticas (`tests/`) y 15 casos propios
+Además de las 40 etiquetadas, hay 70 pruebas automáticas (`tests/`) y 15 casos propios
 (`datos/propios/casos_reformulados.csv`). Las etiquetas de esos 15 casos las escribimos nosotros: no son
 oficiales.
 
@@ -371,7 +387,7 @@ sesiones guiadas por el autor. Con honestidad:
   modo local, que no usa IA generativa.
 - El historial de commits muestra el proceso por etapas.
 
-**Horas dedicadas:** _por completar_.
+**Horas dedicadas:** ~3,5 h a la fecha: ~2 h de análisis del enunciado y los datos y de preparación, y ~1,5 h de construcción guiada con Claude Code (visible en el historial de commits). Se suma la revisión final antes de la entrega.
 
 ---
 
@@ -379,8 +395,9 @@ sesiones guiadas por el autor. Con honestidad:
 
 ```
 componente/        el componente (privacidad, alarmas, clasificadores, seguridad, cadena)
-tests/             67 pruebas automáticas (python3 -m unittest)
+tests/             70 pruebas automáticas (python3 -m unittest)
 evaluar.py         evaluación reproducible
+proponer.py        probar el componente con cualquier texto
 resultados/        salida.csv y resultados generados por evaluar.py
 datos/06_derivaciones/   datos del desafío (ficticios)
 datos/propios/     15 casos reformulados propios
