@@ -98,6 +98,11 @@ def motivo_principal(texto: str, max_palabras: int = 12) -> str:
     return " ".join(palabras[:max_palabras])
 
 
+def contenido_clinico(texto: str) -> str:
+    """Todas las frases no administrativas, unidas. Sirve para saber si hay algo que clasificar."""
+    return " ".join(f for f in frases(texto) if not _ADMINISTRATIVA.search(normalizar(f)))
+
+
 def palabra_en(texto: str, inicio: int, fin: int) -> str:
     """La palabra completa del texto original que contiene la posición encontrada."""
     while inicio > 0 and re.match(r"\w", texto[inicio - 1]):
