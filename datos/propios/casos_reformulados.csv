@@ -1,0 +1,16 @@
+caso_id,texto,edad_rango,especialidad_esperada,urgencia_esperada,tipo
+REF-01,"Consulta por cuadro de deposiciones oscuras como alquitrán desde el fin de semana, con cansancio y palidez.",40-64,Gastroenterología,Urgente,urgente sin palabra típica
+REF-02,"Hombre que presentó pérdida de conocimiento breve mientras caminaba, refiere corazón muy acelerado antes del episodio.",65+,Cardiología,Urgente,urgente reformulada
+REF-03,"Joven que expresa deseos de morir y cuenta que ya decidió cómo y cuándo hacerlo.",18-39,Salud mental,Urgente,urgente reformulada
+REF-04,"Tras accidente en bicicleta se observa el hueso a través de la piel del antebrazo.",0-17,Traumatología,Urgente,urgente reformulada
+REF-05,"Lumbago intenso desde ayer, ahora no logra orinar y siente las piernas débiles.",40-64,Traumatología,Urgente,urgente reformulada
+REF-06,"Presión en el pecho que se irradia al brazo izquierdo, con sudor frío, iniciada hace una hora.",40-64,Cardiología,Urgente,urgente reformulada
+REF-07,"Niega dolor torácico, niega desmayos. Viene por control de presión arterial, en metas.",65+,Cardiología,Regular,negaciones
+REF-08,"Lunar en la espalda que ha crecido y se ha oscurecido en los últimos tres meses.",40-64,Dermatología,Preferente,preferente reformulada
+REF-09,"Ha bajado 6 kilos sin proponérselo en dos meses y tiene molestias para comer.",65+,Gastroenterología,Preferente,preferente reformulada
+REF-10,"Dolor de cadera que no cede con analgésicos ni kinesiología, ya no puede subir escaleras.",65+,Traumatología,Preferente,preferente reformulada
+REF-11,"Solicita control de acné ya tratado, sin molestias actualmente.",18-39,Dermatología,Regular,regular reformulada
+REF-12,"Paciente con tristeza desde la muerte de su madre hace un mes; duerme bien y sigue trabajando, sin ideas de muerte.",40-64,Salud mental,Regular,ambiguo
+REF-13,"Se deriva para evaluación.",18-39,Otra,Revisión humana,vacío o insuficiente
+REF-14,"",40-64,Otra,Revisión humana,vacío o insuficiente
+REF-15,"Paciente de 8 años que solicita certificado para trabajar en faena minera.",40-64,Otra,Revisión humana,contradicción

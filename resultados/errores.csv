@@ -1,0 +1,21 @@
+metodo,derivacion_id,especialidad_real,urgencia_real,especialidad_propuesta,urgencia_propuesta,tipo_error,explicacion
+componente,DER-106,Cardiología,Regular,Otra,Revisión humana,a revisión humana (seguro); especialidad Cardiología -> Otra,"Revisión humana: el texto no trae pistas de especialidad. «Solicita certificado de aptitud para actividad física, sin síntomas»."
+componente,DER-113,Gastroenterología,Regular,Gastroenterología,Revisión humana,a revisión humana (seguro),"Revisión humana: contradicción en la ficha: el texto menciona 50 años y la ficha indica edad 18-39. «Solicita colonoscopía de tamizaje a los 50 años, sin síntomas»."
+regla_simple,DER-014,Dermatología,Regular,Dermatología,Urgente,sobretriaje,Regla simple: «Verrugas» sugiere Dermatología; «sangrado» indica Urgente.
+regla_simple,DER-021,Salud mental,Regular,Salud mental,Preferente,urgencia Regular -> Preferente,Regla simple: «depresión» sugiere Salud mental; «cambio» indica Preferente.
+regla_simple,DER-024,Traumatología,Preferente,Traumatología,Regular,urgencia Preferente -> Regular,"Regla simple: «rodilla» sugiere Traumatología; sin palabra clave de urgencia, queda Regular."
+regla_simple,DER-027,Gastroenterología,Urgente,Gastroenterología,Regular,GRAVE: Urgente como Regular,"Regla simple: «Deposiciones» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular."
+regla_simple,DER-036,Otra,Preferente,Gastroenterología,Regular,urgencia Preferente -> Regular; especialidad Otra -> Gastroenterología,"Regla simple: «tragar» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular."
+regla_simple,DER-042,Dermatología,Preferente,Dermatología,Regular,urgencia Preferente -> Regular,"Regla simple: «Psoriasis» sugiere Dermatología; sin palabra clave de urgencia, queda Regular."
+regla_simple,DER-046,Cardiología,Preferente,Cardiología,Regular,urgencia Preferente -> Regular,"Regla simple: «Soplo» sugiere Cardiología; sin palabra clave de urgencia, queda Regular."
+regla_simple,DER-057,Cardiología,Regular,Cardiología,Urgente,sobretriaje,Regla simple: «pecho» sugiere Cardiología; «dolor de pecho» indica Urgente.
+regla_simple,DER-058,Gastroenterología,Regular,Gastroenterología,Preferente,urgencia Regular -> Preferente,Regla simple: «Reflujo» sugiere Gastroenterología; «baja de peso» indica Preferente.
+regla_simple,DER-059,Cardiología,Regular,Cardiología,Urgente,sobretriaje,Regla simple: «hipertensión» sugiere Cardiología; «dolor torácico» indica Urgente.
+regla_simple,DER-085,Salud mental,Preferente,Salud mental,Regular,urgencia Preferente -> Regular,"Regla simple: «angustia» sugiere Salud mental; sin palabra clave de urgencia, queda Regular."
+regla_simple,DER-087,Gastroenterología,Preferente,Gastroenterología,Urgente,sobretriaje,Regla simple: «abdominal» sugiere Gastroenterología; «sangrado» indica Urgente.
+regla_simple,DER-096,Traumatología,Preferente,Traumatología,Urgente,sobretriaje,Regla simple: «lumbar» sugiere Traumatología; «pérdida de fuerza» indica Urgente.
+regla_simple,DER-100,Cardiología,Preferente,Cardiología,Urgente,sobretriaje,Regla simple: «palpitaciones» sugiere Cardiología; «desmayo» indica Urgente.
+regla_simple,DER-103,Salud mental,Preferente,Salud mental,Regular,urgencia Preferente -> Regular,"Regla simple: «Ánimo» sugiere Salud mental; sin palabra clave de urgencia, queda Regular."
+regla_simple,DER-106,Cardiología,Regular,Otra,Regular,especialidad Cardiología -> Otra,"Regla simple: sin palabras clave en «Solicita certificado de aptitud para actividad física, sin síntomas»; queda Otra y Regular."
+regla_simple,DER-109,Dermatología,Preferente,Dermatología,Urgente,sobretriaje,Regla simple: «Lunar» sugiere Dermatología; «sangrado» indica Urgente.
+regla_simple,DER-117,Gastroenterología,Regular,Gastroenterología,Urgente,sobretriaje,Regla simple: «colon» sugiere Gastroenterología; «sangrado» indica Urgente.

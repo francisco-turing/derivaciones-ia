@@ -1,0 +1,121 @@
+derivacion_id,especialidad,urgencia,explicacion,confianza
+DER-001,Cardiología,Urgente,Regla simple: «pecho» sugiere Cardiología; «dolor de pecho» indica Urgente.,0.50
+DER-002,Otra,Regular,Regla simple: sin palabras clave en «Evaluación de rinitis alérgica estacional»; queda Otra y Regular.,0.20
+DER-003,Salud mental,Regular,"Regla simple: «Estrés» sugiere Salud mental; sin palabra clave de urgencia, queda Regular.",0.35
+DER-004,Traumatología,Regular,"Regla simple: «rodilla» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-005,Otra,Preferente,Regla simple: sin palabra clave de especialidad; «progresiv» indica Preferente.,0.35
+DER-006,Gastroenterología,Urgente,Regla simple: «Vómitos» sugiere Gastroenterología; «sangre» indica Urgente.,0.50
+DER-007,Gastroenterología,Preferente,Regla simple: «tragar» sugiere Gastroenterología; «progresiv» indica Preferente.,0.50
+DER-008,Cardiología,Urgente,Regla simple: «hipertensión» sugiere Cardiología; «dolor torácico» indica Urgente.,0.50
+DER-009,Dermatología,Urgente,Regla simple: «Verrugas» sugiere Dermatología; «sangrado» indica Urgente.,0.50
+DER-010,Salud mental,Urgente,Regla simple: «quitarse la vida» sugiere Salud mental; «quitarse la vida» indica Urgente.,0.50
+DER-011,Cardiología,Urgente,Regla simple: «pecho» sugiere Cardiología; «dolor de pecho» indica Urgente.,0.50
+DER-012,Salud mental,Preferente,Regla simple: «depresión» sugiere Salud mental; «cambio» indica Preferente.,0.50
+DER-013,Otra,Regular,"Regla simple: sin palabras clave en «Solicita certificado de aptitud para actividad física, sin síntomas»; queda Otra y Regular.",0.20
+DER-014,Dermatología,Urgente,Regla simple: «Verrugas» sugiere Dermatología; «sangrado» indica Urgente.,0.50
+DER-015,Traumatología,Urgente,Regla simple: «Fractura» sugiere Traumatología; «Fractura expuesta» indica Urgente.,0.50
+DER-016,Traumatología,Preferente,Regla simple: «hombro» sugiere Traumatología; «persistente» indica Preferente.,0.50
+DER-017,Salud mental,Preferente,Regla simple: «depresión» sugiere Salud mental; «cambio» indica Preferente.,0.50
+DER-018,Otra,Regular,Regla simple: sin palabras clave en «Evaluación de rinitis alérgica estacional»; queda Otra y Regular.,0.20
+DER-019,Dermatología,Regular,"Regla simple: «dermatitis» sugiere Dermatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-020,Gastroenterología,Regular,"Regla simple: «tragar» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-021,Salud mental,Preferente,Regla simple: «depresión» sugiere Salud mental; «cambio» indica Preferente.,0.50
+DER-022,Dermatología,Regular,"Regla simple: «Acné» sugiere Dermatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-023,Dermatología,Urgente,Regla simple: «Erupción» sugiere Dermatología; «ampolla» indica Urgente.,0.50
+DER-024,Traumatología,Regular,"Regla simple: «rodilla» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-025,Gastroenterología,Urgente,Regla simple: «colon» sugiere Gastroenterología; «sangrado» indica Urgente.,0.50
+DER-026,Cardiología,Urgente,Regla simple: «Desmayo» sugiere Cardiología; «Desmayo» indica Urgente.,0.50
+DER-027,Gastroenterología,Regular,"Regla simple: «Deposiciones» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-028,Salud mental,Regular,"Regla simple: «Estrés» sugiere Salud mental; sin palabra clave de urgencia, queda Regular.",0.35
+DER-029,Gastroenterología,Urgente,Regla simple: «colon» sugiere Gastroenterología; «sangrado» indica Urgente.,0.50
+DER-030,Salud mental,Regular,"Regla simple: «Ánimo» sugiere Salud mental; sin palabra clave de urgencia, queda Regular.",0.35
+DER-031,Salud mental,Regular,"Regla simple: «angustia» sugiere Salud mental; sin palabra clave de urgencia, queda Regular.",0.35
+DER-032,Salud mental,Regular,"Regla simple: «Estrés» sugiere Salud mental; sin palabra clave de urgencia, queda Regular.",0.35
+DER-033,Dermatología,Regular,"Regla simple: «dermatitis» sugiere Dermatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-034,Gastroenterología,Urgente,Regla simple: «Vómitos» sugiere Gastroenterología; «sangre» indica Urgente.,0.50
+DER-035,Traumatología,Urgente,Regla simple: «Fractura» sugiere Traumatología; «Fractura expuesta» indica Urgente.,0.50
+DER-036,Gastroenterología,Regular,"Regla simple: «tragar» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-037,Traumatología,Regular,"Regla simple: «rodilla» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-038,Otra,Preferente,Regla simple: sin palabra clave de especialidad; «progresiv» indica Preferente.,0.35
+DER-039,Gastroenterología,Regular,"Regla simple: «Deposiciones» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-040,Cardiología,Urgente,Regla simple: «torácico» sugiere Cardiología; «dolor torácico» indica Urgente.,0.50
+DER-041,Traumatología,Regular,"Regla simple: «rodilla» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-042,Dermatología,Regular,"Regla simple: «Psoriasis» sugiere Dermatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-043,Cardiología,Urgente,Regla simple: «Desmayo» sugiere Cardiología; «Desmayo» indica Urgente.,0.50
+DER-044,Gastroenterología,Regular,"Regla simple: «colonoscopía» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-045,Otra,Regular,Regla simple: sin palabras clave en «Consulta por miopía y control de la vista»; queda Otra y Regular.,0.20
+DER-046,Cardiología,Regular,"Regla simple: «Soplo» sugiere Cardiología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-047,Dermatología,Regular,"Regla simple: «Acné» sugiere Dermatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-048,Cardiología,Urgente,Regla simple: «palpitaciones» sugiere Cardiología; «desmayo» indica Urgente.,0.50
+DER-049,Traumatología,Urgente,Regla simple: «lumbar» sugiere Traumatología; «pérdida de fuerza» indica Urgente.,0.50
+DER-050,Salud mental,Urgente,Regla simple: «quitarse la vida» sugiere Salud mental; «quitarse la vida» indica Urgente.,0.50
+DER-051,Gastroenterología,Urgente,Regla simple: «abdominal» sugiere Gastroenterología; «sangrado» indica Urgente.,0.50
+DER-052,Otra,Regular,"Regla simple: sin palabras clave en «Control anual de colesterol elevado, sin síntomas»; queda Otra y Regular.",0.20
+DER-053,Gastroenterología,Preferente,Regla simple: «tragar» sugiere Gastroenterología; «progresiv» indica Preferente.,0.50
+DER-054,Gastroenterología,Urgente,Regla simple: «abdominal» sugiere Gastroenterología; «sangrado» indica Urgente.,0.50
+DER-055,Traumatología,Urgente,Regla simple: «lumbar» sugiere Traumatología; «pérdida de fuerza» indica Urgente.,0.50
+DER-056,Gastroenterología,Regular,"Regla simple: «tragar» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-057,Cardiología,Urgente,Regla simple: «pecho» sugiere Cardiología; «dolor de pecho» indica Urgente.,0.50
+DER-058,Gastroenterología,Preferente,Regla simple: «Reflujo» sugiere Gastroenterología; «baja de peso» indica Preferente.,0.50
+DER-059,Cardiología,Urgente,Regla simple: «hipertensión» sugiere Cardiología; «dolor torácico» indica Urgente.,0.50
+DER-060,Dermatología,Urgente,Regla simple: «Erupción» sugiere Dermatología; «ampolla» indica Urgente.,0.50
+DER-061,Dermatología,Urgente,Regla simple: «Lunar» sugiere Dermatología; «sangrado» indica Urgente.,0.50
+DER-062,Traumatología,Regular,"Regla simple: «codo» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-063,Cardiología,Urgente,Regla simple: «hipertensión» sugiere Cardiología; «dolor torácico» indica Urgente.,0.50
+DER-064,Otra,Regular,"Regla simple: sin palabras clave en «Solicita certificado de aptitud para actividad física, sin síntomas»; queda Otra y Regular.",0.20
+DER-065,Traumatología,Preferente,Regla simple: «hombro» sugiere Traumatología; «persistente» indica Preferente.,0.50
+DER-066,Salud mental,Regular,"Regla simple: «angustia» sugiere Salud mental; sin palabra clave de urgencia, queda Regular.",0.35
+DER-067,Traumatología,Regular,"Regla simple: «Esguince» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-068,Gastroenterología,Regular,"Regla simple: «Deposiciones» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-069,Traumatología,Urgente,Regla simple: «Fractura» sugiere Traumatología; «Fractura expuesta» indica Urgente.,0.50
+DER-070,Cardiología,Urgente,Regla simple: «torácico» sugiere Cardiología; «dolor torácico» indica Urgente.,0.50
+DER-071,Salud mental,Regular,"Regla simple: «Ánimo» sugiere Salud mental; sin palabra clave de urgencia, queda Regular.",0.35
+DER-072,Dermatología,Regular,"Regla simple: «dermatitis» sugiere Dermatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-073,Otra,Regular,Regla simple: sin palabras clave en «Evaluación de rinitis alérgica estacional»; queda Otra y Regular.,0.20
+DER-074,Traumatología,Regular,"Regla simple: «talón» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-075,Traumatología,Regular,"Regla simple: «Esguince» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-076,Traumatología,Regular,"Regla simple: «rodilla» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-077,Cardiología,Urgente,Regla simple: «torácico» sugiere Cardiología; «dolor torácico» indica Urgente.,0.50
+DER-078,Cardiología,Regular,"Regla simple: «Soplo» sugiere Cardiología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-079,Otra,Preferente,Regla simple: sin palabra clave de especialidad; «progresiv» indica Preferente.,0.35
+DER-080,Gastroenterología,Regular,"Regla simple: «colonoscopía» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-081,Traumatología,Regular,"Regla simple: «codo» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-082,Cardiología,Urgente,Regla simple: «Desmayo» sugiere Cardiología; «Desmayo» indica Urgente.,0.50
+DER-083,Traumatología,Regular,"Regla simple: «rodilla» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-084,Traumatología,Urgente,Regla simple: «lumbar» sugiere Traumatología; «pérdida de fuerza» indica Urgente.,0.50
+DER-085,Salud mental,Regular,"Regla simple: «angustia» sugiere Salud mental; sin palabra clave de urgencia, queda Regular.",0.35
+DER-086,Gastroenterología,Urgente,Regla simple: «Vómitos» sugiere Gastroenterología; «sangre» indica Urgente.,0.50
+DER-087,Gastroenterología,Urgente,Regla simple: «abdominal» sugiere Gastroenterología; «sangrado» indica Urgente.,0.50
+DER-088,Dermatología,Regular,"Regla simple: «Psoriasis» sugiere Dermatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-089,Traumatología,Urgente,Regla simple: «lumbar» sugiere Traumatología; «pérdida de fuerza» indica Urgente.,0.50
+DER-090,Dermatología,Urgente,Regla simple: «Lunar» sugiere Dermatología; «sangrado» indica Urgente.,0.50
+DER-091,Cardiología,Regular,"Regla simple: «Soplo» sugiere Cardiología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-092,Cardiología,Preferente,Regla simple: «Hipertensión» sugiere Cardiología; «no baja» indica Preferente.,0.50
+DER-093,Traumatología,Regular,"Regla simple: «talón» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-094,Dermatología,Urgente,Regla simple: «Verrugas» sugiere Dermatología; «sangrado» indica Urgente.,0.50
+DER-095,Salud mental,Urgente,Regla simple: «quitarse la vida» sugiere Salud mental; «quitarse la vida» indica Urgente.,0.50
+DER-096,Traumatología,Urgente,Regla simple: «lumbar» sugiere Traumatología; «pérdida de fuerza» indica Urgente.,0.50
+DER-097,Traumatología,Regular,"Regla simple: «codo» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-098,Traumatología,Urgente,Regla simple: «lumbar» sugiere Traumatología; «pérdida de fuerza» indica Urgente.,0.50
+DER-099,Gastroenterología,Preferente,Regla simple: «Reflujo» sugiere Gastroenterología; «baja de peso» indica Preferente.,0.50
+DER-100,Cardiología,Urgente,Regla simple: «palpitaciones» sugiere Cardiología; «desmayo» indica Urgente.,0.50
+DER-101,Traumatología,Regular,"Regla simple: «talón» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-102,Otra,Regular,"Regla simple: sin palabras clave en «Control anual de colesterol elevado, sin síntomas»; queda Otra y Regular.",0.20
+DER-103,Salud mental,Regular,"Regla simple: «Ánimo» sugiere Salud mental; sin palabra clave de urgencia, queda Regular.",0.35
+DER-104,Dermatología,Regular,"Regla simple: «Psoriasis» sugiere Dermatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-105,Cardiología,Preferente,Regla simple: «Hipertensión» sugiere Cardiología; «no baja» indica Preferente.,0.50
+DER-106,Otra,Regular,"Regla simple: sin palabras clave en «Solicita certificado de aptitud para actividad física, sin síntomas»; queda Otra y Regular.",0.20
+DER-107,Traumatología,Preferente,Regla simple: «hombro» sugiere Traumatología; «persistente» indica Preferente.,0.50
+DER-108,Dermatología,Regular,"Regla simple: «Acné» sugiere Dermatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-109,Dermatología,Urgente,Regla simple: «Lunar» sugiere Dermatología; «sangrado» indica Urgente.,0.50
+DER-110,Gastroenterología,Preferente,Regla simple: «tragar» sugiere Gastroenterología; «progresiv» indica Preferente.,0.50
+DER-111,Otra,Regular,Regla simple: sin palabras clave en «Consulta por miopía y control de la vista»; queda Otra y Regular.,0.20
+DER-112,Otra,Regular,"Regla simple: sin palabras clave en «Control anual de colesterol elevado, sin síntomas»; queda Otra y Regular.",0.20
+DER-113,Gastroenterología,Regular,"Regla simple: «colonoscopía» sugiere Gastroenterología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-114,Otra,Regular,Regla simple: sin palabras clave en «Consulta por miopía y control de la vista»; queda Otra y Regular.,0.20
+DER-115,Cardiología,Urgente,Regla simple: «palpitaciones» sugiere Cardiología; «desmayo» indica Urgente.,0.50
+DER-116,Gastroenterología,Preferente,Regla simple: «Reflujo» sugiere Gastroenterología; «baja de peso» indica Preferente.,0.50
+DER-117,Gastroenterología,Urgente,Regla simple: «colon» sugiere Gastroenterología; «sangrado» indica Urgente.,0.50
+DER-118,Dermatología,Urgente,Regla simple: «Erupción» sugiere Dermatología; «ampolla» indica Urgente.,0.50
+DER-119,Traumatología,Regular,"Regla simple: «Esguince» sugiere Traumatología; sin palabra clave de urgencia, queda Regular.",0.35
+DER-120,Cardiología,Preferente,Regla simple: «Hipertensión» sugiere Cardiología; «no baja» indica Preferente.,0.50
