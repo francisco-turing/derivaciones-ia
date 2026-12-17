@@ -28,6 +28,14 @@ class Comando(unittest.TestCase):
         self.assertIn("Revisión humana", out)
         self.assertIn("contradicción", out)
 
+    def test_por_id_no_muestra_datos_personales_del_texto_original(self):
+        codigo, out = self.correr("--id", "DER-014")  # trae nombre y teléfono
+        self.assertEqual(codigo, 0)
+        self.assertNotIn("Catalina", out)
+        self.assertNotIn("1506", out)
+        self.assertIn("[NOMBRE]", out)
+        self.assertIn("[TELEFONO]", out)
+
     def test_id_inexistente(self):
         self.assertEqual(self.correr("--id", "DER-999")[0], 1)
 

@@ -60,7 +60,9 @@ def main(argv: list[str] | None = None) -> int:
         if not fila:
             print(f"No existe {a.id}.")
             return 1
-        print(f"\n{a.id} (edad {fila['edad_rango']}): {fila['texto']}")
+        # Se muestra el texto ya protegido: los datos personales no salen ni en pantalla (R4).
+        texto_visible = ocultar_datos_personales(fila["texto"]).texto
+        print(f"\n{a.id} (edad {fila['edad_rango']}): {texto_visible}")
         mostrar(fila["texto"], fila["edad_rango"], modo)
         return 0
 

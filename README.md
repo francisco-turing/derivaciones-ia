@@ -37,7 +37,7 @@ Requiere Python 3.10 o superior. **El modo local no necesita instalar nada ni co
 
 ```bash
 python3 evaluar.py                              # genera resultados/ (salida.csv y métricas)
-python3 -m unittest discover -s tests -t . -v   # 70 pruebas
+python3 -m unittest discover -s tests -t . -v   # 72 pruebas
 ```
 
 **Probar con un texto propio** (la gestora vería esto por cada derivación):
@@ -255,7 +255,7 @@ alguien anticipó. Es lo que el modo Claude busca cubrir.
 
 ### Pruebas con textos ambiguos, vacíos y redactados de otra forma
 
-Además de las 40 etiquetadas, hay 70 pruebas automáticas (`tests/`) y 15 casos propios
+Además de las 40 etiquetadas, hay 72 pruebas automáticas (`tests/`) y 15 casos propios
 (`datos/propios/casos_reformulados.csv`). Las etiquetas de esos 15 casos las escribimos nosotros: no son
 oficiales.
 
@@ -395,7 +395,7 @@ sesiones guiadas por el autor. Con honestidad:
 
 ```
 componente/        el componente (privacidad, alarmas, clasificadores, seguridad, cadena)
-tests/             70 pruebas automáticas (python3 -m unittest)
+tests/             72 pruebas automáticas (python3 -m unittest)
 evaluar.py         evaluación reproducible
 proponer.py        probar el componente con cualquier texto
 resultados/        salida.csv y resultados generados por evaluar.py
