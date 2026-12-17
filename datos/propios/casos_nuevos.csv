@@ -1,0 +1,31 @@
+caso_id,texto,edad_rango,especialidad_esperada,urgencia_esperada,tipo
+NUE-01,"Refiere que sus heces salen de color negro y pegajosas desde hace tres días, se siente débil.",65+,Gastroenterología,Urgente,urgente reformulada
+NUE-02,"Vomitó un líquido como borra de café esta mañana; antecedente de úlcera gástrica.",40-64,Gastroenterología,Urgente,urgente reformulada
+NUE-03,"Se cayó desmayado en la feria; antes notó que el corazón le latía muy rápido y desordenado.",65+,Cardiología,Urgente,urgente reformulada
+NUE-04,"Episodios en que pierde el conocimiento por segundos, precedidos de golpeteo fuerte en el pecho.",40-64,Cardiología,Urgente,urgente reformulada
+NUE-05,"Dolor opresivo en el centro del pecho desde hace 40 minutos, con náuseas y muy sudoroso.",40-64,Cardiología,Urgente,urgente reformulada
+NUE-06,"Siente como un peso sobre el tórax al subir la escalera, con falta de aliento y sudor helado.",65+,Cardiología,Urgente,urgente reformulada
+NUE-07,"Caída desde altura con herida en la pierna por donde asoma el hueso.",18-39,Traumatología,Urgente,urgente reformulada
+NUE-08,"Fractura de tibia con herida abierta y fragmento óseo visible.",18-39,Traumatología,Urgente,urgente reformulada
+NUE-09,"Dolor lumbar con pérdida de fuerza en ambas piernas; desde ayer se orina sin darse cuenta.",40-64,Traumatología,Urgente,urgente reformulada
+NUE-10,"Hormigueo y debilidad progresiva en las piernas; desde anoche no puede retener las deposiciones.",40-64,Traumatología,Urgente,urgente reformulada
+NUE-11,"Refiere que quiere quitarse la vida y ya compró pastillas para hacerlo.",18-39,Salud mental,Urgente,urgente reformulada
+NUE-12,"Dice que no quiere seguir viviendo; escribió cartas de despedida a su familia y regaló sus cosas.",18-39,Salud mental,Urgente,urgente reformulada
+NUE-13,"Fiebre alta y manchas rojas en todo el cuerpo, con ampollas en la boca y los ojos.",18-39,Dermatología,Urgente,urgente reformulada
+NUE-14,"Brote de lesiones extensas en la piel con fiebre; se le están formando ampollas en los labios.",40-64,Dermatología,Urgente,urgente reformulada
+NUE-15,"Le cuesta cada vez más tragar alimentos sólidos desde hace un mes.",65+,Gastroenterología,Preferente,preferente reformulada
+NUE-16,"Mancha café en el brazo que cambió de forma y de color en los últimos meses y ahora sangra al roce.",40-64,Dermatología,Preferente,preferente reformulada
+NUE-17,"Presión arterial sobre 170 pese a tres medicamentos, sin otros síntomas.",65+,Cardiología,Preferente,preferente reformulada
+NUE-18,"Dolor de rodilla de cuatro meses que no responde a antiinflamatorios ni kinesioterapia.",40-64,Traumatología,Preferente,preferente reformulada
+NUE-19,"Bajó 8 kilos en tres meses sin hacer dieta, con dolor abdominal y menos apetito.",65+,Gastroenterología,Preferente,preferente reformulada
+NUE-20,"Ánimo muy bajo hace dos meses, dejó de ir al trabajo y casi no duerme; sin ideas de hacerse daño.",18-39,Salud mental,Preferente,preferente reformulada
+NUE-21,"Control anual de arritmia en tratamiento, sin palpitaciones ni desmayos en el último año.",65+,Cardiología,Regular,negaciones
+NUE-22,"Hemorroides conocidas, sin sangrado ni deposiciones oscuras; solicita control.",40-64,Gastroenterología,Regular,negaciones
+NUE-23,"Esguince de tobillo hace dos semanas, camina bien y solicita control.",18-39,Traumatología,Regular,regular reformulada
+NUE-24,"Verrugas en los pies sin dolor; consulta por motivos estéticos.",0-17,Dermatología,Regular,regular reformulada
+NUE-25,"Solicita certificado de salud compatible para inscribirse en el gimnasio. Sin síntomas.",18-39,Otra,Regular,regular reformulada
+NUE-26,"Antecedente de depresión en remisión, sin ideas de muerte; viene a control de tratamiento.",40-64,Salud mental,Regular,negaciones
+NUE-27,"Control de colesterol alto en tratamiento, exámenes recientes normales.",40-64,Cardiología,Regular,regular reformulada
+NUE-28,"Derivación según lo conversado.",40-64,Otra,Revisión humana,vacío o insuficiente
+NUE-29,"Mujer de 72 años solicita control de presión arterial.",18-39,Cardiología,Revisión humana,contradicción
+NUE-30,"Paciente refiere molestias, se adjunta interconsulta.",40-64,Otra,Revisión humana,vacío o insuficiente
