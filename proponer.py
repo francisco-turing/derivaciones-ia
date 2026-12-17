@@ -68,11 +68,16 @@ def main(argv: list[str] | None = None) -> int:
         mostrar(a.texto, a.edad, modo)
         return 0
 
-    print("Escribe una derivación y presiona Enter (línea vacía para salir).")
+    try:
+        import readline  # noqa: F401  permite editar con las flechas en modo interactivo
+    except ImportError:
+        pass
+    print("Escribe una derivación y presiona Enter. Para salir: línea vacía o Ctrl+C.")
     while True:
         try:
-            texto = input("> ").strip()
-        except EOFError:
+            texto = input("> ").replace("\x1b", "").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
             break
         if not texto:
             break
