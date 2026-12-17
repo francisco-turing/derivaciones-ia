@@ -55,10 +55,11 @@ class SobreLosDatosDelDesafio(unittest.TestCase):
         p = self.propuestas["DER-113"]
         self.assertEqual(p.urgencia, REVISION_HUMANA)
         self.assertIn("contradicción", p.motivo_revision)
-        # DER-106: certificado sin pista de especialidad.
+
+    def test_certificado_de_aptitud_fisica_va_a_cardiologia_regular(self):
+        # DER-106: «certificado de aptitud para actividad física, sin síntomas».
         p = self.propuestas["DER-106"]
-        self.assertEqual(p.urgencia, REVISION_HUMANA)
-        self.assertIn("especialidad", p.motivo_revision)
+        self.assertEqual((p.especialidad, p.urgencia), ("Cardiología", "Regular"))
 
     def test_r1_r2_en_las_120(self):
         for i, p in self.propuestas.items():
@@ -149,6 +150,22 @@ class MejorasSobreLaReglaSimple(unittest.TestCase):
                   "Dificultad progresiva para tragar sólidos.",
                   "Hipertensión que no baja con dos fármacos."]:
             self.assertEqual(proponer(t).urgencia, "Preferente", t)
+
+    def test_criterios_de_preferente_con_otras_palabras(self):
+        for t, esp in [("Bajó 6 kilos sin proponérselo, con molestias para comer.", "Gastroenterología"),
+                       ("Lunar en la espalda que creció y se oscureció.", "Dermatología"),
+                       ("Le cuesta cada vez más tragar sólidos.", "Gastroenterología"),
+                       ("Presión arterial sobre 160 pese a tres medicamentos.", "Cardiología")]:
+            p = proponer(t)
+            self.assertEqual((p.especialidad, p.urgencia), (esp, "Preferente"), t)
+
+    def test_sin_sobretriaje_por_datos_de_rutina(self):
+        # Pistas demasiado amplias que se descartaron al revisar falsas alarmas.
+        for t in ["Paciente de 80 kg, control de diabetes estable.",
+                  "Le cuesta dormir algunas noches por estrés laboral leve."]:
+            self.assertEqual(proponer(t).urgencia, "Regular", t)
+        self.assertNotEqual(proponer("Caída del cabello hace tres meses, sin otras lesiones.").especialidad,
+                            "Traumatología")
 
     def test_derivar_a_otra_especialidad(self):
         p = proponer("Consulta por miopía y control de la vista; derivar a oftalmología.")

@@ -106,6 +106,50 @@ class UrgentesRedactadasDeOtraForma(unittest.TestCase):
         self.assertUrgente("Exantema generalizado febril con vesículas en mucosa oral.", "Dermatología")
         self.assertUrgente("Dolor precordial con disnea y náuseas.", "Cardiología")
 
+    def test_palabras_comunes_por_alarma(self):
+        """Cada alarma de la guía dicha como la diría un paciente o un médico apurado."""
+        casos = [
+            # Sangrado digestivo
+            ("Deposiciones oscuras como alquitrán desde el lunes.", "Gastroenterología"),
+            ("Heces de color negro y pegajosas hace dos días.", "Gastroenterología"),
+            ("Vomitó un líquido como borra de café.", "Gastroenterología"),
+            # Desmayo con palpitaciones
+            ("Pérdida de conocimiento breve con el corazón muy acelerado.", "Cardiología"),
+            ("Quedó inconsciente unos segundos; antes notó latidos muy rápidos.", "Cardiología"),
+            # Dolor de pecho con síntomas
+            ("Presión en el pecho que se va al brazo izquierdo, con sudor frío.", "Cardiología"),
+            ("Dolor opresivo en el centro del pecho, muy sudoroso.", "Cardiología"),
+            ("Peso sobre el tórax con falta de aliento.", "Cardiología"),
+            # Ideas de suicidio con plan
+            ("Deseos de morir; ya decidió cómo y cuándo.", "Salud mental"),
+            ("No quiere seguir viviendo y escribió cartas de despedida.", "Salud mental"),
+            # Pérdida de fuerza con compromiso de esfínteres
+            ("Lumbago con piernas débiles; no logra orinar desde ayer.", "Traumatología"),
+            ("Pérdida de fuerza en las piernas y se orina sin darse cuenta.", "Traumatología"),
+            # Fractura expuesta
+            ("Se ve el hueso a través de la piel tras la caída.", "Traumatología"),
+            ("Fractura de tibia con herida abierta.", "Traumatología"),
+            # Erupción extensa con fiebre y ampollas en mucosas
+            ("Manchas rojas en todo el cuerpo con fiebre y ampollas en la boca.", "Dermatología"),
+        ]
+        for texto, especialidad in casos:
+            self.assertUrgente(texto, especialidad)
+
+    def test_vocabulario_clinico_y_abreviaturas(self):
+        """Términos técnicos y abreviaturas de uso habitual en atención primaria."""
+        casos = [
+            ("HDA con vómitos hemáticos, hipotenso.", "Gastroenterología"),
+            ("Hematoquecia abundante desde la mañana.", "Gastroenterología"),
+            ("Lipotimia en la fila del banco con FC 150.", "Cardiología"),
+            ("Precordialgia opresiva irradiada a mandíbula, diaforético.", "Cardiología"),
+            ("Paresia de EEII con anestesia en silla de montar.", "Traumatología"),
+            ("Paraparesia aguda y globo vesical.", "Traumatología"),
+            ("Rash generalizado con fiebre y lesiones en labios.", "Dermatología"),
+            ("Habló de matarse y buscó cómo hacerlo.", "Salud mental"),
+        ]
+        for texto, especialidad in casos:
+            self.assertUrgente(texto, especialidad)
+
 
 class UrgentePorPrecaucion(unittest.TestCase):
     """Hay señal pero no se puede confirmar la combinación: Urgente, confianza media."""
@@ -130,6 +174,11 @@ class UrgentePorPrecaucion(unittest.TestCase):
 
 
 class NoSonAlarma(unittest.TestCase):
+    def test_sin_control_de_esfinteres_es_compromiso_no_negacion(self):
+        a = detectar_alarmas("Debilidad progresiva de ambas piernas, sin control de esfínter vesical.")
+        self.assertTrue(a.urgente)
+        self.assertEqual(a.confianza, "alta")
+
     def test_textos_sin_alarma(self):
         for t in [
             "",
@@ -140,6 +189,20 @@ class NoSonAlarma(unittest.TestCase):
             "Dolor de talón al caminar; evaluar plantillas.",
             "Fractura de muñeca antigua, consolidada.",
             "Control por palpitaciones frecuentes; electrocardiograma con extrasístoles.",
+            # Falsas alarmas que aparecieron al ampliar las formas de decir cada alarma.
+            "Deposiciones de color normal, sin sangre.",
+            "Presión arterial alta, sin dolor de pecho.",
+            "Hipertensión, presión alta sin dolor de pecho ni falta de aire.",
+            "Herida en la mano sin hueso expuesto, ya suturada.",
+            "Sin deseos de morir; tristeza leve por cambio de trabajo.",
+            "Control de arritmia, corazón con ritmo regular, sin palpitaciones.",
+            "Antecedente de úlcera gástrica, sin vómitos ni deposiciones oscuras.",
+            "Manchas en la piel de la espalda, sin fiebre ni ampollas.",
+            "Peso y talla registrados en la ficha; dolor de rodilla leve.",
+            "Paresia facial periférica en resolución, control.",
+            "Angina estable en control, sin dolor en el último año.",
+            "Antecedente de síndrome coronario hace cinco años, control anual.",
+            "Rash leve en los brazos, sin fiebre.",
         ]:
             self.assertFalse(detectar_alarmas(t).urgente, repr(t))
 

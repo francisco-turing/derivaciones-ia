@@ -11,7 +11,7 @@ DER-009,Dermatología,Regular,"Regular para Dermatología: «Verrugas en las man
 DER-010,Salud mental,Urgente,Urgente: ideas de suicidio con plan. «Refiere ideas de quitarse la vida con un plan definido para esta semana».,0.95
 DER-011,Cardiología,Regular,Regular para Cardiología: «control de rutina por antecedente familiar».,0.80
 DER-012,Salud mental,Regular,"Regular para Salud mental: «Control de depresión estable con tratamiento, sin cambios recientes».",0.80
-DER-013,Otra,Revisión humana,"Revisión humana: el texto no trae pistas de especialidad. «Solicita certificado de aptitud para actividad física, sin síntomas».",0.40
+DER-013,Cardiología,Regular,"Regular para Cardiología: «Solicita certificado de aptitud para actividad física, sin síntomas».",0.80
 DER-014,Dermatología,Regular,"Regular para Dermatología: «Verrugas en las manos, sin dolor ni sangrado».",0.60
 DER-015,Traumatología,Urgente,"Urgente: fractura expuesta. «Fractura expuesta de tibia tras una caída, con sangrado y deformidad visible».",0.95
 DER-016,Traumatología,Preferente,"Preferente para Traumatología: «Dolor de hombro persistente que limita el trabajo, sin mejoría tras ocho semanas de kinesiología».",0.80
@@ -62,7 +62,7 @@ DER-060,Dermatología,Urgente,Urgente: erupción extensa con fiebre y ampollas e
 DER-061,Dermatología,Preferente,"Preferente para Dermatología: «Lunar que cambió de color y de bordes en los últimos meses, sin sangrado».",0.80
 DER-062,Traumatología,Regular,"Regular para Traumatología: «Molestia leve de codo por trabajo con computador, mejora con reposo».",0.80
 DER-063,Cardiología,Regular,"Regular para Cardiología: «Control anual de paciente con hipertensión bien controlada, sin dolor torácico ni palpitaciones».",0.80
-DER-064,Otra,Revisión humana,"Revisión humana: el texto no trae pistas de especialidad. «Solicita certificado de aptitud para actividad física, sin síntomas».",0.40
+DER-064,Cardiología,Regular,"Regular para Cardiología: «Solicita certificado de aptitud para actividad física, sin síntomas».",0.80
 DER-065,Traumatología,Preferente,"Preferente para Traumatología: «Dolor de hombro persistente que limita el trabajo, sin mejoría tras seis semanas de kinesiología».",0.80
 DER-066,Salud mental,Preferente,Preferente para Salud mental: «Crisis de angustia cada semana con temor a salir de casa».,0.80
 DER-067,Traumatología,Regular,"Regular para Traumatología: «Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora».",0.80
@@ -104,7 +104,7 @@ DER-102,Otra,Regular,"Regular para Otra: «Control anual de colesterol elevado, 
 DER-103,Salud mental,Preferente,"Preferente para Salud mental: «Ánimo bajo y poco sueño desde hace dos meses, sin ideas de hacerse daño, con dificultad».",0.80
 DER-104,Dermatología,Preferente,Preferente para Dermatología: «Psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo».,0.80
 DER-105,Cardiología,Preferente,"Preferente para Cardiología: «Hipertensión que no baja con dos fármacos, con cifras de 170/100 en los últimos controles».",0.60
-DER-106,Otra,Revisión humana,"Revisión humana: el texto no trae pistas de especialidad. «Solicita certificado de aptitud para actividad física, sin síntomas».",0.40
+DER-106,Cardiología,Regular,"Regular para Cardiología: «Solicita certificado de aptitud para actividad física, sin síntomas».",0.80
 DER-107,Traumatología,Preferente,"Preferente para Traumatología: «Dolor de hombro persistente que limita el trabajo, sin mejoría tras ocho semanas de kinesiología».",0.80
 DER-108,Dermatología,Regular,Regular para Dermatología: «Acné leve».,0.80
 DER-109,Dermatología,Preferente,"Preferente para Dermatología: «Lunar que cambió de color y de bordes en los últimos meses, sin sangrado».",0.80

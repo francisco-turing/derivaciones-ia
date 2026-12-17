@@ -38,19 +38,24 @@ from componente.propuesta import (
 _ESPECIALIDAD: dict[str, str] = {
     "Cardiología": r"pecho|torac\w*|corazon|cardi\w*|palpitacion\w*|hipertension|presion arterial"
                    r"|soplo|infarto|desmay\w*|sincope|arritmi\w*|extrasistol\w*|electrocardiograma"
-                   r"|ecocardiograma",
+                   r"|ecocardiograma|aptitud\w*|actividad fisica|hta|precordi\w*|angina|taquicardi\w*"
+                   r"|lipotimi\w*|coronari\w*",
     "Traumatología": r"fractura\w*|hueso\w*|rodilla\w*|hombro\w*|tobillo\w*|esguince\w*|lumbar"
                      r"|columna|codo\w*|talon\w*|menisco\w*|cadera\w*|muneca\w*|kinesiologia|tibia"
-                     r"|plantillas?|ciatic\w*",
-    "Dermatología": r"piel|lunar\w*|acne|verrugas?|psoriasis|dermatitis|erupcion\w*|ampollas?"
+                     r"|plantillas?|ciatic\w*|lumbago|antebrazo|lumbalgia|omalgia|gonalgia|cervicalgia"
+                     r"|femur|pie plano|eeii|paraparesia\w*|cauda equina|silla de montar",
+    "Dermatología": r"piel|lunar\w*|acne|verrugas?|psoriasis|dermatitis|erupcion\w*|ampollas?|nevus|nevos?"
+                    r"|rash|exantema\w*|seborreic\w*|eritema\w*"
                     r"|manchas?|picazon|eczema|urticaria",
     "Gastroenterología": r"abdom\w*|estomago|vomit\w*|deposicion\w*|diarrea\w*|reflujo|colon\w*"
-                         r"|tragar|higado|colonoscopia|digestiv\w*|acidez|estrenimiento",
+                         r"|tragar|higado|colonoscopia|digestiv\w*|acidez|estrenimiento|heces|comer"
+                         r"|apetito|hemorroid\w*|ulcera\w*|gastric\w*|disfagia|epigastr\w*|hd[ab]"
+                         r"|hemorragia digestiva|caca|melena|omeprazol",
     "Salud mental": r"animo|depresi\w*|ansiedad|angustia|estres|suicid\w*|quitarse la vida|panico"
-                    r"|insomnio|hacerse dano|temor\w*|psicolog\w*",
+                    r"|insomnio|hacerse dano|temor\w*|psicolog\w*|tristeza|duelo|deseos? de morir|matarse",
     # Temas que la red atiende en otras especialidades (van como «Otra»).
     "Otra": r"rinitis|alergi\w* estacional|miopia|vista|oido|audicion|bocio|tiroid\w*|colesterol"
-            r"|diabetes|renal|orina frecuente",
+            r"|diabetes|renal|orina frecuente|prostata|urolog\w*",
 }
 _PATRONES_ESP = {e: re.compile(rf"\b(?:{p})\b") for e, p in _ESPECIALIDAD.items()}
 
@@ -94,13 +99,18 @@ def _especialidad(t: str) -> tuple[str, int, re.Match | None]:
 # no se les aplica la detección de negaciones.
 _PREFERENTE_FRASES = re.compile(
     r"\b(?:no mejora\w*|sin mejoria|no responde\w*|no baja\w*|sin control|mal controlad\w*"
-    r"|no cede)\b"
+    r"|no cede|pese a|a pesar de|sin proponerselo|sin hacer dieta|sin buscarlo"
+    r"|ya no puede|no puede (?:trabajar|dormir|subir)|casi no duerme|dejo de (?:ir|trabajar|salir)"
+    r"|no controlad\w*|sin respuesta|ya no sale)\b"
 )
 # Criterios de Preferente afirmados: cuentan solo si no están negados.
 _PREFERENTE = re.compile(
     r"\b(?:persistente\w*|progresiv\w*|baja de peso|perdida de peso|cambi\w* de (?:color|forma|tamano)"
     r"|bordes|crecio|creciendo|crecimiento|limita\w*|bloqueo|dificultad para (?:trabajar|caminar|tragar)"
-    r"|cada semana|frecuentes|nuevo|nueva|lesion de menisco|irradiacion|\d{3}/\d{2,3})\b"
+    r"|cada semana|frecuentes|nuevo|nueva|lesion de menisco|irradiacion|\d{3}/\d{2,3}"
+    r"|cada vez mas|crecid\w*|oscurecid\w*|(?:baj|perdi)\w* \d+ (?:kilos|kg)|involuntari\w*"
+    r"|aumento de tamano|atipic\w*|extendiendose|se extiende\w*|varias veces (?:por|a la) semana"
+    r"|presion\w*(?: arterial)? (?:sobre|de|en) 1[4-9]\d)\b"
 )
 _REGULAR = re.compile(
     r"\b(?:control\w*|estable\w*|tamizaje|certificado|leve\w*|ocasional\w*|rutina|sin sintomas"

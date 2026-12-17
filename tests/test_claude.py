@@ -112,14 +112,15 @@ class CA4Respaldo(unittest.TestCase):
 
 class CombinacionConLasReglas(unittest.TestCase):
     def test_claude_reconoce_una_urgencia_que_las_reglas_no_ven(self):
-        texto = "Deposiciones oscuras como alquitrán desde el fin de semana, con cansancio y palidez."
+        # Ninguna alarma de las reglas cubre este texto; Claude sí lo marca Urgente.
+        texto = "La hemoglobina bajó de 13 a 7 en una semana, con mareos al ponerse de pie."
         cliente = ClienteSimulado(respuesta("Gastroenterología", "Urgente",
-                                            cita="deposiciones oscuras como alquitrán",
-                                            razon="posible sangrado digestivo"))
+                                            cita="La hemoglobina bajó de 13 a 7 en una semana",
+                                            razon="posible sangrado oculto"))
         p = proponer(texto, None, MODO_CLAUDE, cliente)
         self.assertEqual((p.especialidad, p.urgencia, p.metodo),
                          ("Gastroenterología", "Urgente", METODO_CLAUDE))
-        self.assertIn("«deposiciones oscuras como alquitrán»", p.explicacion.replace("Deposiciones", "deposiciones"))
+        self.assertIn("«La hemoglobina bajó de 13 a 7 en una semana»", p.explicacion)
 
     def test_claude_no_puede_bajar_una_alarma(self):
         cliente = ClienteSimulado(respuesta("Gastroenterología", "Regular", cita="Vómitos con sangre"))

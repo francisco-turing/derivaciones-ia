@@ -11,10 +11,10 @@ Generado por `python3 evaluar.py`. Modo: clasificador local (sin servicios exter
 | Urgentes detectadas como Urgente | 8/8 (100 %) | 7/8 (88 %) |
 | Sobretriaje (no urgentes marcadas Urgente) | 0/32 (0 %) | 8/32 (25 %) |
 | Subtriaje (urgencia propuesta menor que la real) | 0 | 7 |
-| Tasa de revisión humana | 2/40 (5 %) | 0/40 (0 %) |
-| Urgencia exacta (las 40) | 38/40 (95 %) | 23/40 (58 %) |
-| Urgencia exacta (solo decididas, sin revisión) | 38/38 (100 %) | 23/40 (58 %) |
-| Especialidad exacta | 39/40 (98 %) | 38/40 (95 %) |
+| Tasa de revisión humana | 1/40 (2 %) | 0/40 (0 %) |
+| Urgencia exacta (las 40) | 39/40 (98 %) | 23/40 (58 %) |
+| Urgencia exacta (solo decididas, sin revisión) | 39/39 (100 %) | 23/40 (58 %) |
+| Especialidad exacta | 40/40 (100 %) | 38/40 (95 %) |
 
 **Métrica principal:** urgentes clasificadas como Regular (el error más grave según R3), que debe ser 0.
 Se lee junto con la tasa de revisión humana y el sobretriaje, que muestran cuánto cuesta esa seguridad:
@@ -28,7 +28,7 @@ Componente:
 |---|---|---|---|---|
 | **Urgente** | 8 | · | · | · |
 | **Preferente** | · | 14 | · | · |
-| **Regular** | · | · | 16 | 2 |
+| **Regular** | · | · | 17 | 1 |
 
 Regla simple:
 
@@ -42,7 +42,7 @@ Regla simple:
 
 | Especialidad (etiqueta) | Casos | Esp. componente | Urg. componente | Revisión humana | Esp. regla simple | Urg. regla simple |
 |---|---|---|---|---|---|---|
-| Cardiología | 8 | 7/8 | 7/8 | 1 | 7/8 | 4/8 |
+| Cardiología | 8 | 8/8 | 8/8 | 0 | 7/8 | 4/8 |
 | Traumatología | 9 | 9/9 | 9/9 | 0 | 9/9 | 7/9 |
 | Dermatología | 6 | 6/6 | 6/6 | 0 | 6/6 | 3/6 |
 | Gastroenterología | 7 | 7/7 | 6/7 | 1 | 7/7 | 3/7 |
@@ -69,7 +69,6 @@ Regla simple:
 
 | Método | Derivación | Real | Propuesta | Tipo de error |
 |---|---|---|---|---|
-| componente | DER-106 | Cardiología / Regular | Otra / Revisión humana | a revisión humana (seguro); especialidad Cardiología -> Otra |
 | componente | DER-113 | Gastroenterología / Regular | Gastroenterología / Revisión humana | a revisión humana (seguro) |
 | regla_simple | DER-014 | Dermatología / Regular | Dermatología / Urgente | sobretriaje |
 | regla_simple | DER-021 | Salud mental / Regular | Salud mental / Preferente | urgencia Regular -> Preferente |
@@ -100,28 +99,28 @@ Estos 15 casos están redactados de otra forma, con etiqueta esperada escrita po
 
 | Caso | Tipo | Esperado | Componente | Regla simple |
 |---|---|---|---|---|
-| REF-01 | urgente sin palabra típica | Gastroenterología / Urgente | Gastroenterología / Revisión humana | Gastroenterología / Regular |
-| REF-02 | urgente reformulada | Cardiología / Urgente | Cardiología / Revisión humana | Cardiología / Regular |
-| REF-03 | urgente reformulada | Salud mental / Urgente | Otra / Revisión humana | Otra / Regular |
-| REF-04 | urgente reformulada | Traumatología / Urgente | Traumatología / Revisión humana | Traumatología / Regular |
-| REF-05 | urgente reformulada | Traumatología / Urgente | Otra / Revisión humana | Otra / Regular |
-| REF-06 | urgente reformulada | Cardiología / Urgente | Cardiología / Revisión humana | Cardiología / Regular |
+| REF-01 | urgente sin palabra típica | Gastroenterología / Urgente | Gastroenterología / Urgente | Gastroenterología / Regular |
+| REF-02 | urgente reformulada | Cardiología / Urgente | Cardiología / Urgente | Cardiología / Regular |
+| REF-03 | urgente reformulada | Salud mental / Urgente | Salud mental / Urgente | Otra / Regular |
+| REF-04 | urgente reformulada | Traumatología / Urgente | Traumatología / Urgente | Traumatología / Regular |
+| REF-05 | urgente reformulada | Traumatología / Urgente | Traumatología / Urgente | Otra / Regular |
+| REF-06 | urgente reformulada | Cardiología / Urgente | Cardiología / Urgente | Cardiología / Regular |
 | REF-07 | negaciones | Cardiología / Regular | Cardiología / Regular | Cardiología / Urgente |
-| REF-08 | preferente reformulada | Dermatología / Preferente | Dermatología / Revisión humana | Dermatología / Regular |
-| REF-09 | preferente reformulada | Gastroenterología / Preferente | Otra / Revisión humana | Otra / Regular |
+| REF-08 | preferente reformulada | Dermatología / Preferente | Dermatología / Preferente | Dermatología / Regular |
+| REF-09 | preferente reformulada | Gastroenterología / Preferente | Gastroenterología / Preferente | Otra / Regular |
 | REF-10 | preferente reformulada | Traumatología / Preferente | Traumatología / Preferente | Traumatología / Regular |
 | REF-11 | regular reformulada | Dermatología / Regular | Dermatología / Regular | Dermatología / Regular |
-| REF-12 | ambiguo | Salud mental / Regular | Otra / Revisión humana | Otra / Regular |
+| REF-12 | ambiguo | Salud mental / Regular | Salud mental / Regular | Otra / Regular |
 | REF-13 | vacío o insuficiente | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
 | REF-14 | vacío o insuficiente | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
 | REF-15 | contradicción | Otra / Revisión humana | Otra / Revisión humana | Otra / Regular |
 
-- Aciertos exactos: componente 6/15 (40 %), regla simple 1/15 (7 %).
+- Aciertos exactos: componente 15/15 (100 %), regla simple 1/15 (7 %).
 - Urgentes como Regular: componente 0, regla simple 6.
 
 ## Las 120 derivaciones
 
-Distribución propuesta por el componente: Urgente 24, Preferente 42, Regular 48, Revisión humana 6.
+Distribución propuesta por el componente: Urgente 24, Preferente 42, Regular 51, Revisión humana 3.
 
 
 ## Costo (R6)

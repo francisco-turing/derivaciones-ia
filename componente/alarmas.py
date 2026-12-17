@@ -55,7 +55,10 @@ def _buscar(patron: re.Pattern, t: str, alcances) -> tuple[re.Match | None, bool
     """Devuelve (primera mención afirmada, hubo alguna mención negada)."""
     negada = False
     for m in patron.finditer(t):
-        if _esta_negado(m.start(), alcances):
+        # Se revisa el inicio y el final de la mención: en «deposiciones de color
+        # normal, sin sangre» lo negado es la última palabra.
+        afirma = m.group(0).startswith("sin control")  # «sin control de esfínteres» es compromiso
+        if not afirma and (_esta_negado(m.start(), alcances) or _esta_negado(m.end() - 1, alcances)):
             negada = True
         else:
             return m, negada
@@ -81,52 +84,91 @@ SENALES: tuple[DefinicionSenal, ...] = (
     DefinicionSenal(
         "dolor de pecho opresivo con síntomas",
         "Cardiología",
-        _p(r"\b(?:dolor|opresion|puntada)\w* (?:de |en el )?(?:pecho|toraci\w+|precordial\w*)"
-           r"|\bdolor precordial"),
+        # Dolor, presión o peso «en/sobre el (centro del) pecho», con hasta cuatro
+        # palabras entre medio: «dolor opresivo en el centro del pecho».
+        _p(r"\b(?:dolor|opresi\w*|presion|peso|apret\w*|apriet\w*|puntada|molestia)\b(?:\s+\w+){0,4}?\s+"
+           r"(?:pecho|torax|toraci\w+|precordi\w*|retroesternal\w*)\b"
+           r"|\bdolor precordial|\bprecordialgia|\bangina inestable|\bdolor retroesternal"
+           r"|\bsindrome coronario agudo"),
         # Los síntomas acompañantes. «Opresivo» o «en reposo» describen el dolor,
         # no cuentan como síntoma: sin acompañante queda Urgente por precaución.
-        _p(r"\bsudoracion|\bsudor\b|\bnauseas?|\bfalta de aire|\bdisnea"
-           r"|\bahogo|\birradiad\w*|\bvomit\w*|\bmareo\w*|\bpalidez"),
+        _p(r"\bsudoracion|\bsudor\b|\bsudoros\w*|\bdiafore\w*|\bnauseas?|\bfalta de (?:aire|aliento)|\bdisnea"
+           r"|\bahogo|\birradi\w*|\bbrazo izquierdo|\bmandibula|\bvomit\w*|\bmareo\w*|\bpalidez|\bhipotens\w*"),
     ),
     DefinicionSenal(
         "desmayo con palpitaciones",
         "Cardiología",
-        _p(r"\bdesmay\w*|\bsincope\w*|\bperdida (?:de |del )?(?:la )?conciencia|\bse desvanec\w*"),
-        _p(r"\bpalpitacion\w*|\btaquicardi\w*|\barritmi\w*|\bcorazon acelerado"),
+        _p(r"\bdesmay\w*|\bsincope\w*|\blipotimi\w*|\bdesvanec\w*|\binconscient\w*|\bse desplom\w*"
+           r"|\b(?:perdida|pierde|perdio|perder) (?:de |del |el |la )?(?:conciencia|conocimiento)"),
+        # Palpitaciones, también contadas con palabras comunes: «el corazón le
+        # latía muy rápido», «golpeteo en el pecho», «corazón muy acelerado».
+        _p(r"\bpalpitacion\w*|\btaquicardi\w*|\barritmi\w*|\bgolpete\w*|\bcorazon a mil\b"
+           r"|\bfc (?:de )?1[3-9]\d|\bfrecuencia cardiaca (?:de )?1[3-9]\d"
+           r"|\bcorazon\b(?:\s+\w+){0,4}?\s+(?:acelerad\w*|rapid\w*|fuerte|desordenad\w*|irregular\w*)"
+           r"|\blatid\w*(?:\s+\w+){0,2}?\s+(?:rapid\w*|fuerte\w*|irregular\w*|desordenad\w*)"),
     ),
     DefinicionSenal(
         "sangrado digestivo",
         "Gastroenterología",
-        _p(r"\bvomit\w* (?:con|de) sangre|\bhematemesis|\bdeposiciones? (?:negras?|con sangre|sanguinolent\w*)"
-           r"|\bheces (?:negras?|con sangre)|\bmelena\b|\bsangrado (?:digestivo|rectal)|\brectorragia"
+        # Deposiciones o heces negras, oscuras, como alquitrán o con sangre, con
+        # hasta cuatro palabras entre medio («heces salen de color negro»).
+        _p(r"\b(?:deposicion\w*|heces|evacuacion\w*)\b(?:\s+\w+){0,4}?\s+"
+           r"(?:negr\w*|oscur\w*|alquitran|sangre|sanguinolent\w*)\b"
+           r"|\bvomit\w*(?:\s+\w+){0,4}?\s+(?:sangre|borra de cafe)"
+           r"|\bborra de cafe|\bhematemesis|\bmelena\b|\bsangrado (?:digestivo|rectal)|\brectorragia"
+           r"|\bhemorragia digestiva|\bhd[ab]\b|\bhematoquecia|\bvomitos? hematicos?"
+           r"|\b(?:caca|popo|deposicion|deposiciones) (?:negra|negras|con sangre)"
            r"|\bsangre en (?:las )?(?:deposiciones?|heces|vomitos?)"),
     ),
     DefinicionSenal(
         "pérdida de fuerza con compromiso de esfínteres",
         "Traumatología",
-        _p(r"\bperdida de (?:la )?fuerza|\bdebilidad (?:en|de) (?:las |ambas )?(?:piernas|extremidades)"
-           r"|\bno puede (?:mover|caminar)"),
+        _p(r"\bperdida de (?:la )?fuerza|\bdebilidad\b(?:\s+\w+){0,3}?\s+(?:piernas|extremidades)"
+           r"|\bpiernas\b(?:\s+\w+){0,1}?\s+debil\w*|\bno (?:puede|logra) (?:mover|caminar)"
+           r"|\bparesia (?:de |en )?(?:las |ambas )?(?:eeii|piernas|extremidades inferiores)"
+           r"|\bparaparesia\w*|\bparaplejia\w*|\bcauda equina"),
         _p(r"\b(?:controlar|control de|retener) (?:la |las )?(?:orina|deposiciones|esfinter\w*)"
+           r"|\bno (?:logra|puede) (?:orinar|retener|controlar)|\bse orina\b|\borina sin darse cuenta"
            r"|\besfinter\w*|\bincontinencia|\bretencion (?:urinaria|de orina)"
-           r"|\badormecimiento (?:en|de) (?:la )?(?:zona genital|entrepierna|silla de montar)"),
+           r"|\badormecimiento (?:en|de) (?:la )?(?:zona genital|entrepierna|silla de montar)"
+           r"|\b(?:anestesia|hipoestesia) en silla de montar|\bglobo vesical|\bcauda equina"
+           r"|\bsin control de(?:l)? (?:la |los )?(?:esfinter\w*|orina|deposiciones)"),
     ),
     DefinicionSenal(
         "fractura expuesta",
         "Traumatología",
-        _p(r"\bfractura\w* expuesta\w*|\bhueso expuesto|\bexposicion osea"),
+        # También dicho con palabras: «se ve el hueso a través de la piel»,
+        # «herida por donde asoma el hueso», «fractura con herida abierta».
+        _p(r"\bfractura\w* expuesta\w*|\bhueso expuesto|\bexposicion osea|\bfragmento oseo"
+           r"|\bhueso\b(?:\s+\w+){0,3}?\s+(?:a traves de la piel|expuest\w*|visible|asoma\w*|sobresal\w*)"
+           r"|\b(?:asoma|sobresale|sale|se ve|se observa|se aprecia)\w*(?:\s+\w+){0,2}?\s+hueso\b"
+           r"|\bfractura\w*(?:\s+\w+){0,4}?\s+herida abierta"),
     ),
     DefinicionSenal(
         "ideas de suicidio con plan",
         "Salud mental",
         _p(r"\bideas? suicidas?|\bideas? de (?:quitarse la vida|suicid\w*|morir|hacerse dano|matarse|muerte)"
-           r"|\bideacion suicida|\bquitarse la vida|\bintento suicida|\bsuicid\w*"),
-        _p(r"\bplan\b|\bplanea\w*|\bplanific\w*|\bintento\b|\bmetodo\b|\bdespedid\w*"),
+           r"|\bideacion suicida|\bquitarse la vida|\bintento suicida|\bsuicid\w*"
+           r"|\bdeseos? de (?:morir|morirse|matarse|no vivir|desaparecer)|\bquiere (?:morir\w*|matarse)"
+           r"|\bno quiere (?:seguir )?viviendo|\bno quiere (?:seguir )?vivir|\bacabar con su vida"
+           r"|\bmatarse\b|\bpensamientos? de (?:muerte|morir)"),
+        # El plan también se cuenta sin la palabra «plan»: ya decidió cómo y
+        # cuándo, consiguió el medio, dejó cartas o se despidió.
+        _p(r"\bplan\b|\bplanea\w*|\bplanific\w*|\bintento\b|\bmetodo\b|\bdespedid\w*|\bdespedirse"
+           r"|\bdecidio\b|\bcomo y cuando|\bcomo hacerlo|\bcompro\b|\bconsiguio\b"
+           r"|\b(?:junt|guard|acumul)\w* (?:\w+ )?(?:pastillas|remedios|medicamentos)"
+           r"|\bcartas?\b|\bregal\w* sus"),
     ),
     DefinicionSenal(
         "erupción extensa con fiebre y ampollas en mucosas",
         "Dermatología",
-        _p(r"\berupcion\w*|\bexantema\w*|\bronchas? extens\w*|\blesiones (?:extensas )?en la piel"),
-        _p(r"\bampollas?\b|\bvesicul\w*|\bdesprendimiento de (?:la )?piel|\bmucosas?"),
+        _p(r"\berupcion\w*|\bexantema\w*|\brash\b|\beritema generalizad\w*|\bronchas? extens\w*"
+           r"|\blesiones (?:extensas )?en la piel|\bstevens|\bnecrolisis"
+           r"|\b(?:manchas|lesiones|ronchas)\b(?:\s+\w+){0,2}?\s+(?:en todo el cuerpo|extens\w*|generalizad\w*)"
+           r"|\bbrote\b(?:\s+\w+){0,3}?\s+(?:piel|cuerpo)"),
+        # Mucosas: boca, labios, ojos (conjuntivas) o genitales.
+        _p(r"\bampollas?\b|\bvesicul\w*|\bdesprendimiento de (?:la )?piel|\bmucosas?"
+           r"|\blesiones (?:en|de) (?:la |los )?(?:boca|labios|conjuntivas?|ojos|genitales)"),
     ),
 )
 

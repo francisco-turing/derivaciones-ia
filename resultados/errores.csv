@@ -1,5 +1,4 @@
 metodo,derivacion_id,especialidad_real,urgencia_real,especialidad_propuesta,urgencia_propuesta,tipo_error,explicacion
-componente,DER-106,Cardiología,Regular,Otra,Revisión humana,a revisión humana (seguro); especialidad Cardiología -> Otra,"Revisión humana: el texto no trae pistas de especialidad. «Solicita certificado de aptitud para actividad física, sin síntomas»."
 componente,DER-113,Gastroenterología,Regular,Gastroenterología,Revisión humana,a revisión humana (seguro),"Revisión humana: contradicción en la ficha: el texto menciona 50 años y la ficha indica edad 18-39. «Solicita colonoscopía de tamizaje a los 50 años, sin síntomas»."
 regla_simple,DER-014,Dermatología,Regular,Dermatología,Urgente,sobretriaje,Regla simple: «Verrugas» sugiere Dermatología; «sangrado» indica Urgente.
 regla_simple,DER-021,Salud mental,Regular,Salud mental,Preferente,urgencia Regular -> Preferente,Regla simple: «depresión» sugiere Salud mental; «cambio» indica Preferente.
