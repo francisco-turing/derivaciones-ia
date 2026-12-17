@@ -9,3 +9,7 @@ __pycache__/
 
 # Notas de trabajo privadas (no forman parte de la entrega)
 traspaso-derivaciones-ia.md
+
+# Entrega (no versionar)
+*.zip
+texto-formulario.md
