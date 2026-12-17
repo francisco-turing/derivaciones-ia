@@ -1,0 +1,11 @@
+# Sistema
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# Secretos: la clave de la API nunca va al repositorio
+.env
+
+# Notas de trabajo privadas (no forman parte de la entrega)
+traspaso-derivaciones-ia.md
