@@ -13,7 +13,7 @@ class SalidaOficial(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         with contextlib.redirect_stdout(io.StringIO()):
-            evaluar.main()
+            evaluar.main([])
         with open(evaluar.RESULTADOS / "salida.csv", encoding="utf-8") as f:
             cls.lector = csv.DictReader(f)
             cls.filas = list(cls.lector)

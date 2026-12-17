@@ -123,6 +123,11 @@ Estos 15 casos están redactados de otra forma, con etiqueta esperada escrita po
 
 Distribución propuesta por el componente: Urgente 24, Preferente 42, Regular 48, Revisión humana 6.
 
+
+## Costo (R6)
+
+Modo local: US$ 0 por derivación; no usa servicios externos.
+
 ## Verificaciones de la salida (120 derivaciones)
 
 | Criterio | Resultado |

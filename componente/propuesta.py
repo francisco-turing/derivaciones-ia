@@ -37,6 +37,8 @@ class Propuesta:
     confianza: float  # entre 0 y 1
     metodo: str
     motivo_revision: str | None = None  # por qué se pide revisión humana
+    costo_usd: float = 0.0  # costo de la llamada al modelo externo, si la hubo (R6)
+    nota: str | None = None  # p. ej., por qué se usó el respaldo
 
     def __post_init__(self):
         if self.especialidad not in ESPECIALIDADES:

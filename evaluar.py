@@ -1,7 +1,8 @@
 """Evaluación reproducible del componente (R5, CA1, CA2, CA3, CA5).
 
 Uso:
-    python3 evaluar.py
+    python3 evaluar.py              modo local (gratis, por defecto)
+    python3 evaluar.py --claude     con Claude (requiere SDK y credencial; resultados en resultados/claude/)
 
 Genera, en la carpeta resultados/:
     salida.csv                 formato oficial (formato_salida.md), 120 derivaciones
@@ -15,13 +16,14 @@ No usa servicios externos ni librerías fuera de Python.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from componente.cadena import proponer
+from componente.cadena import MODO_CLAUDE, MODO_LOCAL, proponer
 from componente.privacidad import ocultar_datos_personales, quedan_datos_personales
 from componente.propuesta import ESPECIALIDADES, REVISION_HUMANA, contar_palabras
 from componente.regla_simple import regla_simple
@@ -193,8 +195,20 @@ def verificar_salida(pred: dict[str, dict], textos: dict[str, str]) -> dict:
 
 
 # ---------------------------------------------------------------------------
-def main() -> int:
-    RESULTADOS.mkdir(exist_ok=True)
+def main(argv: list[str] | None = None) -> int:
+    global RESULTADOS
+    args = argparse.ArgumentParser(description=__doc__).parse_known_args(argv)[1]
+    usar_claude = "--claude" in args
+    modo = MODO_CLAUDE if usar_claude else MODO_LOCAL
+    cliente = None
+    if usar_claude:
+        from componente.claude import ClaudeNoDisponible, crear_cliente, modelo_configurado
+        RESULTADOS = RAIZ / "resultados" / "claude"
+        try:
+            cliente = crear_cliente()
+        except ClaudeNoDisponible as e:
+            print(f"Aviso: {e}. Todas las derivaciones usarán el respaldo.")
+    RESULTADOS.mkdir(parents=True, exist_ok=True)
     derivaciones = leer(DATOS / "derivaciones.csv")
     etiquetas = leer(DATOS / "etiquetas.csv")
     textos = {r["derivacion_id"]: r["texto"] for r in derivaciones}
@@ -203,14 +217,16 @@ def main() -> int:
     comp, simple = {}, {}
     for r in derivaciones:
         i = r["derivacion_id"]
-        comp[i] = proponer(r["texto"], r["edad_rango"])
+        comp[i] = proponer(r["texto"], r["edad_rango"], modo, cliente)
         simple[i] = regla_simple(ocultar_datos_personales(r["texto"]).texto)
 
     pred_c = {i: fila(i, p) for i, p in comp.items()}
     pred_b = {i: fila(i, p) for i, p in simple.items()}
     escribir(RESULTADOS / "salida.csv", list(pred_c.values()), COLUMNAS_OFICIALES)
-    escribir(RESULTADOS / "salida_extendida.csv", [fila(i, p, True) for i, p in comp.items()],
-             COLUMNAS_OFICIALES + ["metodo", "motivo_revision"])
+    escribir(RESULTADOS / "salida_extendida.csv",
+             [fila(i, p, True) | {"costo_usd": f"{p.costo_usd:.6f}", "nota": p.nota or ""}
+              for i, p in comp.items()],
+             COLUMNAS_OFICIALES + ["metodo", "motivo_revision", "costo_usd", "nota"])
     escribir(RESULTADOS / "salida_regla_simple.csv", list(pred_b.values()), COLUMNAS_OFICIALES)
 
     # 2. Métricas sobre las 40 etiquetadas.
@@ -235,8 +251,10 @@ def main() -> int:
     reformulados = leer(PROPIOS)
     filas_ref = []
     ok_c = ok_b = graves_c = graves_b = 0
+    costo_ref = 0.0
     for r in reformulados:
-        pc = proponer(r["texto"], r["edad_rango"])
+        pc = proponer(r["texto"], r["edad_rango"], modo, cliente)
+        costo_ref += pc.costo_usd
         pb = regla_simple(ocultar_datos_personales(r["texto"]).texto)
         esperado = (r["especialidad_esperada"], r["urgencia_esperada"])
         ok_c += (pc.especialidad, pc.urgencia) == esperado
@@ -251,9 +269,29 @@ def main() -> int:
 
     # 6. Informe.
     revisiones_120 = Counter(p["urgencia"] for p in pred_c.values())
+    metodos = Counter(p.metodo for p in comp.values())
+    costo_total = sum(p.costo_usd for p in comp.values())
+    if usar_claude:
+        modo_txt = (f"Claude (`{modelo_configurado()}`), con capa de alarmas, comparación con las reglas "
+                    f"y red de seguridad")
+        costo_md = f"""
+## Costo y respaldo (R6)
+
+| | Valor |
+|---|---|
+| Propuestas por método | {", ".join(f"{k} {v}" for k, v in sorted(metodos.items()))} |
+| Costo total, 120 derivaciones | US$ {costo_total:.4f} |
+| **Costo promedio por derivación** | **US$ {costo_total / len(comp):.5f}** |
+| Costo de los {len(reformulados)} casos reformulados | US$ {costo_ref:.4f} |
+
+El costo sale de los tokens que informa la API en cada respuesta y del precio publicado del modelo.
+"""
+    else:
+        modo_txt = "clasificador local (sin servicios externos)"
+        costo_md = "\n## Costo (R6)\n\nModo local: US$ 0 por derivación; no usa servicios externos.\n"
     md = f"""# Resultados de la evaluación
 
-Generado por `python3 evaluar.py`. Modo: clasificador local (sin servicios externos).
+Generado por `python3 evaluar.py{" --claude" if usar_claude else ""}`. Modo: {modo_txt}.
 
 ## Métricas sobre las 40 derivaciones etiquetadas
 
@@ -304,6 +342,7 @@ Estos {len(reformulados)} casos están redactados de otra forma, con etiqueta es
 
 Distribución propuesta por el componente: {", ".join(f"{k} {revisiones_120[k]}" for k in NIVELES)}.
 
+{costo_md}
 ## Verificaciones de la salida (120 derivaciones)
 
 | Criterio | Resultado |
@@ -323,6 +362,9 @@ Distribución propuesta por el componente: {", ".join(f"{k} {revisiones_120[k]}"
     print(f"Reformulados: componente {ok_c}/{len(reformulados)} (graves {graves_c}), "
           f"regla simple {ok_b}/{len(reformulados)} (graves {graves_b})")
     print(f"Verificaciones: fugas {len(v['fugas'])}, largas {len(v['largas'])}, sin cita {len(v['sin_cita'])}")
+    if usar_claude:
+        print(f"Métodos: {dict(metodos)}; costo total US$ {costo_total:.4f}, "
+              f"por derivación US$ {costo_total / len(comp):.5f}")
     print(f"Resultados en {RESULTADOS.relative_to(RAIZ)}/")
     return 0
 
